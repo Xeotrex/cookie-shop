@@ -266,6 +266,124 @@ select:disabled{opacity:.5;cursor:default}
 .variant-row .fthumb{width:38px;height:38px;font-size:18px}
 .sorting .fthumb{display:none}
 
+/* Cookies dropdown and the orders area */
+.tabs-wrap{position:relative;margin:4px 0 26px}
+.tabs-wrap .tabs{margin:0}
+#shop-tabs{overflow:visible}
+.caret{width:13px;height:13px;margin-left:5px;vertical-align:-1px;transition:transform .2s}
+#cookies-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.dropdown{position:absolute;top:calc(100% + 8px);left:0;z-index:20;width:min(280px,100%);padding:6px;border:1px solid var(--crumb);border-radius:20px;background:var(--paper);box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.dropdown button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:600 15px var(--sans);text-align:left;cursor:pointer}
+.dropdown button:hover,.dropdown button:focus-visible{background:var(--flour)}
+.dropdown button[aria-checked="true"]{background:var(--flour)}
+.dropdown .dd-ic{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border-radius:10px;background:var(--flour);font-size:16px}
+.dropdown button[aria-checked="true"] .dd-ic{background:var(--paper)}
+.dropdown .dd-n{margin-left:auto;color:var(--muted);font-size:13px;font-weight:500}
+.dropdown .dd-check{width:16px;color:var(--berry);font-weight:700}
+.dropdown hr{margin:4px 8px;border:0;border-top:1px solid var(--crumb)}
+@media (prefers-reduced-motion:no-preference){.dropdown:not(.hidden){animation:dd-in .18s cubic-bezier(.2,.8,.2,1)}}
+@keyframes dd-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.view-head h2{margin:0}
+.view-head .btn{min-height:34px;padding:0 14px;font-size:14px}
+.sec-head{margin:0 0 14px}
+.sec-head h2{margin:0}
+.sec-title{margin:26px 0 14px}
+.orders-seg{margin:0 0 18px}
+.orders-seg .count{margin-left:6px}
+
+/* Bundles */
+#bundles{margin-bottom:8px}
+.bundle-list.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,82%);gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.bundle-list.row::-webkit-scrollbar{display:none}
+.bundle-list.row>*{scroll-snap-align:start}
+.bundle-list.stack{display:grid;gap:16px}
+.bcard{position:relative;display:flex;flex-direction:column;min-width:0;padding:8px 8px 14px;border-radius:24px;background:var(--t-butter)}
+.bcard:nth-child(3n+2){background:var(--t-pink)}
+.bcard:nth-child(3n+3){background:var(--t-mint)}
+.bcard.byo{background:var(--t-lilac)}
+.bcard.out .collage{filter:grayscale(1);opacity:.55}
+.collage{display:grid;gap:4px;height:150px;overflow:hidden;border-radius:18px;background:rgba(255,255,255,.6)}
+.bundle-list.stack .collage{height:180px}
+.collage.n2{grid-template-columns:1fr 1fr}
+.collage.n3{grid-template-columns:1fr 1fr 1fr}
+.collage.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.collage span{display:grid;place-items:center;min-height:0;overflow:hidden;background:rgba(255,255,255,.55);font-size:30px}
+.collage img{width:100%;height:100%;object-fit:cover}
+.bcard .badges{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.save-badge{padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:600}
+.bbody{display:flex;flex:1;flex-direction:column;padding:12px 6px 0}
+.btop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.btop h3{font-size:1.12rem}
+.bprice{font-weight:700;white-space:nowrap}
+.bitems{margin-top:4px;font-size:14px}
+.bcard .desc{margin-top:4px;font-size:13.5px}
+.bcard .buy{margin-top:auto;padding-top:12px}
+.bcard .stepper{display:flex;justify-content:space-between;width:100%;background-color:rgba(255,255,255,.8)}
+.byo-art{place-items:center;grid-template-columns:repeat(3,52px);grid-auto-rows:52px;justify-content:center;align-content:center;gap:8px;background:rgba(255,255,255,.55)}
+.byo-art span{width:52px;height:52px;border-radius:50%;background:#fff;font-size:24px}
+.byo-art span.empty{border:2px dashed rgba(0,0,0,.18);background:transparent}
+.size-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.size-btns .btn{flex:1 1 auto;min-height:42px}
+.cart-sub{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.linkbtns{display:flex;gap:14px;margin-top:4px}
+.linkbtn{padding:0;border:0;background:none;color:var(--berry);font:600 13px var(--sans);text-decoration:underline;cursor:pointer}
+.linkbtn.danger{color:var(--danger)}
+.edit-b{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.xmas .bcard{background:var(--x-gold)}
+.xmas .bcard:nth-child(3n+2){background:var(--x-red)}
+.xmas .bcard:nth-child(3n+3){background:var(--x-green)}
+.xmas .bcard.byo{background:var(--x-frost)}
+
+/* Bundles (owner) */
+.bd-row{padding:14px 0;border-top:1px solid var(--crumb)}
+.bd-row:first-child{border-top:0}
+.bd-row.is-off strong{color:var(--muted)}
+.bd-row .bd-info{display:flex;gap:12px;align-items:flex-start}
+.bd-row .collage{flex-shrink:0;width:64px;height:64px;border-radius:14px;background:var(--flour)}
+.bd-row .collage span{font-size:16px}
+.bd-row .order-top{flex:1;min-width:0}
+.bd-row .sub{display:block;margin-top:2px}
+.bd-state{margin-top:4px;font-size:13px;font-weight:600}
+.bd-state.ok{color:#17692f}
+.bd-state.no{color:var(--baked-ink)}
+.bd-form{margin:12px 0 18px;padding:16px;border:1.5px solid var(--crumb);border-radius:18px}
+.bd-form h3{margin:0 0 10px}
+.bd-picks{margin:6px 0 0;padding:0;list-style:none}
+.bd-picks li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--crumb)}
+.bd-picks li:last-child{border-bottom:0}
+.bd-picks .pname{flex:1;min-width:0}
+.bd-picks .pname small{display:block;color:var(--muted);font-size:13px}
+.bd-sum{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--flour);font-size:14px}
+.byo-admin{margin-top:18px;padding-top:16px;border-top:1px solid var(--crumb)}
+.byo-admin h3{margin:0}
+.byo-admin .seg{margin-top:0}
+.size-row{display:flex;align-items:flex-end;gap:10px;margin-top:12px}
+.size-row .field{flex:1;margin:0}
+.size-row .btn{flex-shrink:0;min-height:46px}
+
+/* Build your own box */
+#builder,#bake-sheet{width:min(560px,100%);max-width:100%;max-height:90%;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--paper)}
+@media (prefers-reduced-motion:no-preference){#builder[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1)}}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.slots span,.slots button{display:grid;place-items:center;width:38px;height:38px;padding:0;overflow:hidden;border:0;border-radius:50%;background:var(--flour);font-size:18px}
+.slots button{cursor:pointer}
+.slots span{border:2px dashed var(--crumb);background:transparent}
+.slots img{width:100%;height:100%;object-fit:cover}
+.builder-count{font-weight:600}
+.builder-count.full{color:#17692f}
+.builder-count.over{color:var(--danger)}
+.pick-list{margin:8px 0 0;padding:0;list-style:none}
+.pick-list li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--crumb)}
+.pick-list li:last-child{border-bottom:0}
+.pick-list .fthumb{width:46px;height:46px}
+.pick-list .pname{flex:1;min-width:0}
+.pick-list .pname strong{display:block}
+.pick-list .pname small{color:var(--muted);font-size:13px}
+.pick-list li.none .pname{opacity:.55}
+.builder-foot{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:10px -18px calc(-20px - env(safe-area-inset-bottom));padding:12px 18px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--crumb);background:var(--paper)}
+.builder-foot .sub{min-height:1.2em;margin-bottom:8px;font-size:13.5px}
+
 /* Confirming your order */
 #confirm{width:min(340px,calc(100% - 40px))}
 .confirm-box{padding:28px 22px 24px;border-radius:26px;background:var(--paper);text-align:center}
@@ -547,13 +665,6 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 .count{background:#c4501a}
 .bar .btn{background:var(--berry);color:#fff}
 .chip.on span{color:#f3d9c9}
-#cat-chips .chip:not(.on){border-color:transparent}
-#cat-chips .chip:not(.on):nth-child(6n+1){background:var(--paper);border-color:var(--crumb)}
-#cat-chips .chip:not(.on):nth-child(6n+2){background:var(--t-pink)}
-#cat-chips .chip:not(.on):nth-child(6n+3){background:var(--t-butter)}
-#cat-chips .chip:not(.on):nth-child(6n+4){background:var(--t-mint)}
-#cat-chips .chip:not(.on):nth-child(6n+5){background:var(--t-lilac)}
-#cat-chips .chip:not(.on):nth-child(6n+6){background:var(--t-sky)}
 .box,.state-box,.drop-card{background:var(--paper)}
 .closed,.state-box.closed-now{background:var(--t-butter);border-color:var(--t-butter)}
 
@@ -610,10 +721,6 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 .xmas .bar{background:var(--pine)}
 .xmas .chip.on{border-color:var(--pine);background:var(--pine)}
 .xmas .chip.on span{color:#cfe6d6}
-.xmas #cat-chips .chip:not(.on):nth-child(4n+2){background:var(--x-red)}
-.xmas #cat-chips .chip:not(.on):nth-child(4n+3){background:var(--x-green)}
-.xmas #cat-chips .chip:not(.on):nth-child(4n+4){background:var(--x-gold)}
-.xmas #cat-chips .chip:not(.on):nth-child(4n+5){background:var(--x-frost)}
 .xmas .closed,.xmas .state-box.closed-now{background:var(--x-gold);border-color:var(--x-gold)}
 
 /* Banner: pine green, a string of lights and falling snow */
@@ -665,11 +772,13 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 
   <!-- Customer view -->
   <main id="shop">
-    <nav class="tabs" id="shop-tabs" aria-label="Shop sections">
-      <button data-act="ctab" data-id="menu" class="on">Menu</button>
-      <button data-act="ctab" data-id="mine">My orders<span class="count hidden" id="count-mine"></span></button>
-      <button data-act="ctab" data-id="past">History</button>
-    </nav>
+    <div class="tabs-wrap">
+      <nav class="tabs" id="shop-tabs" aria-label="Shop sections">
+        <button data-act="cookies-menu" data-id="menu" class="on" id="cookies-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cookie-menu">Cookies<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button data-act="ctab" data-id="mine">My orders<span class="count hidden" id="count-mine"></span></button>
+      </nav>
+      <div id="cookie-menu" class="dropdown hidden" role="menu" aria-label="Show"></div>
+    </div>
 
     <div id="ctab-menu">
     <section id="drop-hero" class="hero hidden" aria-label="Weekly drop"></section>
@@ -678,8 +787,13 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
       <p id="closed-msg"></p>
     </div>
 
-    <div id="cat-chips" class="chips hidden" role="group" aria-label="Categories"></div>
-    <section id="menu" class="grid" aria-label="Flavors"></section>
+    <div id="view-head" class="view-head hidden"></div>
+    <section id="bundles" class="hidden" aria-labelledby="bundles-title">
+      <div class="sec-head"><h2 id="bundles-title">Bundles</h2><p class="sub" id="bundles-sub">Cookie boxes at a better price.</p></div>
+      <div id="bundle-list" class="bundle-list row"></div>
+    </section>
+    <h2 id="cookies-title" class="sec-title hidden">Cookies</h2>
+    <section id="menu" class="grid" aria-label="Cookies"></section>
 
     <section id="soon" class="block hidden">
       <h2>Coming soon</h2>
@@ -700,13 +814,18 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
     </div>
 
     <section id="ctab-mine" class="hidden">
-      <p class="sub" style="margin-bottom:12px">Orders placed from this phone that are still on the way or not paid yet.</p>
-      <div id="mine-list"></div>
-    </section>
-
-    <section id="ctab-past" class="hidden">
-      <p class="sub" style="margin-bottom:12px">Finished and cancelled orders. Order again puts the same cookies back in your cart.</p>
-      <div id="past-list"></div>
+      <div class="seg orders-seg" role="group" aria-label="Which orders">
+        <button data-act="orders-view" data-id="now" class="on" aria-pressed="true">Current<span class="count hidden" id="count-now"></span></button>
+        <button data-act="orders-view" data-id="past" aria-pressed="false">History<span class="count hidden" id="count-past"></span></button>
+      </div>
+      <div id="orders-now">
+        <p class="sub" style="margin-bottom:12px">Orders placed from this phone that are still on the way or not paid yet.</p>
+        <div id="mine-list"></div>
+      </div>
+      <div id="orders-past" class="hidden">
+        <p class="sub" style="margin-bottom:12px">Finished and cancelled orders. Order again puts the same cookies back in your order.</p>
+        <div id="past-list"></div>
+      </div>
     </section>
 
     <footer class="admin-link"><a href="#admin">Are you an admin?</a></footer>
@@ -773,6 +892,21 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 
       <section id="tab-flavors" class="hidden">
         <p id="rot-note" class="rot-note hidden">Weekly drops are on, so the live drop decides which cookies customers can order. Hidden still hides a cookie.</p>
+        <section id="bundles-box" class="box" style="margin-bottom:24px">
+          <div class="order-top"><h2 style="margin:0">Bundles</h2><button class="btn small" type="button" data-act="bd-new">Add bundle</button></div>
+          <p class="sub" style="margin-top:6px">Ready-made cookie boxes customers add in one tap. They show under Bundles in the Cookies menu while all their cookies are on the menu.</p>
+          <div id="bd-form"></div>
+          <div id="bd-list"></div>
+          <div class="byo-admin">
+            <div class="order-top"><div><h3>Build your own box</h3><p class="sub" id="byo-state"></p></div>
+              <div class="seg" role="group" aria-label="Build your own box" id="byo-seg"></div></div>
+            <div id="byo-sizes"></div>
+            <div class="actions"><button class="btn small" type="button" data-act="byo-size-add">Add a size</button>
+              <button class="btn small primary hidden" type="button" data-act="byo-save" id="byo-save">Save sizes</button></div>
+            <p class="msg" id="byo-msg" role="status"></p>
+          </div>
+        </section>
+
         <section id="boxes-box" class="box" style="margin-bottom:24px">
           <div class="order-top"><h2 style="margin:0">Boxes</h2><button class="btn small" type="button" data-act="box-new">Add box</button></div>
           <p class="sub" style="margin-top:6px">Customers can pick one at checkout. "No box" is always there too.</p>
@@ -865,6 +999,21 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 
 <input type="file" id="proof-input" accept="image/*" hidden>
 
+<dialog id="builder" class="sheet" aria-labelledby="builder-title">
+  <div class="sheet-in">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="builder-title">Build your box</h2><button class="icon-btn" data-act="byo-close" aria-label="Close">✕</button></div>
+    <div id="builder-sizes" class="chips" role="group" aria-label="Box size"></div>
+    <div id="builder-slots" class="slots" aria-hidden="true"></div>
+    <p id="builder-count" class="builder-count" role="status"></p>
+    <ul id="builder-list" class="pick-list"></ul>
+    <div class="builder-foot">
+      <p id="builder-save" class="sub"></p>
+      <button id="builder-done" class="btn primary wide" data-act="byo-done">Add box</button>
+    </div>
+  </div>
+</dialog>
+
 <button id="bake-fab" class="bake-fab hidden" data-act="bake-open" aria-label="Baking list">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17.5" rx="2.5"/><path d="M9 4.6v-.8a1.3 1.3 0 0 1 1.3-1.3h3.4A1.3 1.3 0 0 1 15 3.8v.8"/><path d="m8.7 12 2 2 4-4.2"/><path d="M8.8 17.3h6.4"/></svg>
   <span id="bake-badge" class="fab-badge hidden"></span>
@@ -893,7 +1042,7 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 
 <script>
 // Paste your Apps Script Web app URL here.
-const API = "https://script.google.com/macros/s/AKfycbzMpi-5xSZUzYIIe4elofmF8bIPnqxBB7umD7RYLjQn71oazTbQMXdbNsJ17gXCKh15dA/exec";
+const API = "https://script.google.com/macros/s/AKfycbwu5P5W7Fz9ilfWGMMHuku-_kEVIUBBBePdCktLL5Qn1R82OtE2V3U8wCajV8gCDm7m/exec";
 // Your shop name, shown at the top and on receipts.
 const SHOP_NAME = "Cookie Pre-Order";
 
@@ -973,12 +1122,13 @@ let flavors = [], soon = [], photos = {}, photosAt = 0, cart = {}, mine = [], sh
 let payInfoText = "", payQrData = "";
 let boxes = [], boxChoice = "", editBox = "";
 let delivery = { on: false, dates: [] }, deliverPick = "", editDeliver = "", ctab = "menu";
-let cats = [], catPick = "all";
+let cats = [], view = "all"; // what the Cookies menu shows: "all", "bundles" or a category id
+let bundles = { sets: [], byo: { on: false, sizes: [] } }, bcart = [], ordersView = "now", draft = null;
 let drop = { on: false, current: null, next: null, nextFlavors: [] }, clockOffset = 0, dropFlip = false, cdSeen = "", loaded = false;
 const serverNow = () => Date.now() + clockOffset;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const catOf = id => cats.find(c => c.id === id);
-const inCat = f => catPick === "all" || ((catOf(catPick) || { flavors: [] }).flavors.includes(f.id));
+const inCat = f => view === "all" || ((catOf(view) || { flavors: [] }).flavors.includes(f.id));
 // How many boxes an order of `cookies` needs, and what they cost.
 function boxCalc(opt, cookies) {
   const holds = Number(opt.holds) || 0, qty = holds ? Math.ceil(cookies / holds) : 1;
@@ -986,7 +1136,7 @@ function boxCalc(opt, cookies) {
 }
 const boxRule = b => (Number(b.holds) ? peso(b.price) + " per box, fits " + b.holds : peso(b.price) + " for the whole order");
 let myVotes = (() => { try { return JSON.parse(localStorage.getItem("myVotes") || "[]"); } catch (_) { return []; } })();
-let editing = null, editQty = {}, cancelArmed = null, mineMsg = {}, openAfterPlace = null;
+let editing = null, editQty = {}, editBundles = [], cancelArmed = null, mineMsg = {}, openAfterPlace = null;
 let shopSeq = 0, shopApplied = 0;
 const MY_KEY = "myOrderIds";
 
@@ -1005,7 +1155,41 @@ function chosen(top) {
 }
 const left = f => Math.max(0, (Number(f.stock) || 0) - (Number(f.sold) || 0));
 // Most a customer can add: what's left, and no more than the flavor's max per order.
-const capOf = f => (f.max ? Math.min(left(f), f.max) : left(f));
+// Cookies already used by bundles in the cart (skip = a cart box being changed in the builder).
+const setById = id => bundles.sets.find(x => x.id === id);
+function bundleUse(id, skip) {
+  let n = 0;
+  bcart.forEach(x => {
+    if (x.key === skip) return;
+    if (x.kind === "set") { const st = setById(x.id); if (st) st.items.forEach(i => { if (i.id === id) n += i.qty * x.qty; }); }
+    else n += x.picks[id] || 0;
+  });
+  return n;
+}
+// Cookies the customer picked for their own boxes (count toward max per order, like single cookies).
+const pickUse = (id, skip) => bcart.reduce((n, x) => n + (x.kind === "byo" && x.key !== skip ? x.picks[id] || 0 : 0), 0);
+// Most single cookies of a flavor that still fit: what's left, minus bundles, within max per order.
+function capOf(f) {
+  let c = left(f) - bundleUse(f.id);
+  if (f.max) c = Math.min(c, f.max - pickUse(f.id));
+  return Math.max(0, c);
+}
+// How many more of a ready-made bundle fit in stock.
+function setRoom(st) {
+  let room = Infinity;
+  st.items.forEach(i => {
+    const f = flavorById(i.id);
+    room = Math.min(room, f ? Math.floor((left(f) - (cart[i.id] || 0) - bundleUse(i.id)) / i.qty) : 0);
+  });
+  return Math.max(0, room === Infinity ? 0 : room);
+}
+const setInCart = id => (bcart.find(x => x.kind === "set" && x.id === id) || {}).qty || 0;
+const setValue = st => st.items.reduce((t, i) => t + (flavorById(i.id) ? Number(flavorById(i.id).price) * i.qty : 0), 0);
+const sizeById = id => bundles.byo.sizes.find(z => z.id === id);
+const pickCount = picks => Object.values(picks).reduce((t, n) => t + n, 0);
+const picksText = picks => menuOrder().filter(f => picks[f.id] > 0).map(f => picks[f.id] + " " + nameOf(f)).join(", ");
+const bundleCookies = x => x.kind === "set" ? ((setById(x.id) || { items: [] }).items.reduce((t, i) => t + i.qty, 0) * x.qty) : pickCount(x.picks);
+const bundlePrice = x => x.kind === "set" ? (setById(x.id) ? setById(x.id).price * x.qty : 0) : (sizeById(x.id) ? sizeById(x.id).price : 0);
 function myIds() { try { return JSON.parse(localStorage.getItem(MY_KEY) || "[]"); } catch (_) { return []; } }
 function setMyIds(ids) { try { localStorage.setItem(MY_KEY, JSON.stringify(ids)); } catch (_) {} }
 
@@ -1047,7 +1231,11 @@ function applyShop(d, ids) {
   if (boxChoice && !boxes.some(b => b.id === boxChoice)) boxChoice = "";
   delivery = d.delivery || { on: false, dates: [] };
   cats = d.categories || [];
+  bundles = d.bundles || { sets: [], byo: { on: false, sizes: [] } };
   if (deliverPick && !delivery.dates.includes(deliverPick)) deliverPick = "";
+  // Bundles in the cart that aren't offered anymore drop out.
+  bcart = bcart.filter(x => x.kind === "set" ? !!setById(x.id)
+    : bundles.byo.on && !!sizeById(x.id) && Object.keys(x.picks).every(id => !!flavorById(id)));
   if (flavors.concat(soon, drop.nextFlavors || []).some(f => !(f.id in photos))) photosAt = 0; // a new cookie: get its photo next time
 
   // Keep the cart within what's left.
@@ -1070,11 +1258,13 @@ function applyShop(d, ids) {
   loaded = true;
   renderClosed();
   renderDropHero();
-  renderCatChips();
+  renderViewMenu();
+  renderBundles();
   renderMenu();
   renderSoon();
   renderCart();
   renderMine();
+  renderBuilder();
 }
 
 // Remember the last menu so the page shows it instantly next time, before the fresh one arrives.
@@ -1185,13 +1375,147 @@ const SKELETON = Array.from({ length: 4 }, () => `<div class="card skel-card" ar
 
 // force = a main cookie id whose card must redraw now (its dropdown just changed).
 // Category chips above the menu. Only categories with something to show appear.
-function renderCatChips() {
-  const visible = cats.filter(c => c.flavors.some(id => flavors.some(f => f.id === id && !mainOf(f)) || soon.some(f => f.id === id)));
-  if (catPick !== "all" && !visible.some(c => c.id === catPick)) catPick = "all";
-  $("cat-chips").classList.toggle("hidden", !visible.length);
-  const chip = (id, name) => `<button class="chip ${catPick === id ? "on" : ""}" data-act="cat" data-id="${esc(id)}" aria-pressed="${catPick === id}">${esc(name)}</button>`;
-  paint($("cat-chips"), visible.length ? chip("all", "All") + visible.map(c => chip(c.id, c.name)).join("") : "");
+// ---------- Cookies menu (dropdown on the Cookies tab) ----------
+const hasBundles = () => bundles.sets.length > 0 || bundles.byo.on;
+const visibleCats = () => cats.filter(c => c.flavors.some(id => flavors.some(f => f.id === id && !mainOf(f)) || soon.some(f => f.id === id)));
+function renderViewMenu() {
+  const vc = visibleCats();
+  if (view === "bundles" ? !hasBundles() : view !== "all" && !vc.some(c => c.id === view)) view = "all";
+  const n = id => id === "all" ? flavors.filter(f => !mainOf(f)).length
+    : id === "bundles" ? bundles.sets.length + (bundles.byo.on ? 1 : 0)
+    : flavors.filter(f => !mainOf(f) && (catOf(id) || { flavors: [] }).flavors.includes(f.id)).length;
+  const item = (id, icon, name) => `<button role="menuitemradio" aria-checked="${view === id}" data-act="view" data-id="${esc(id)}">
+      <span class="dd-ic" aria-hidden="true">${icon}</span>${esc(name)}<span class="dd-n">${n(id)}</span><span class="dd-check" aria-hidden="true">${view === id ? "✓" : ""}</span></button>`;
+  paint($("cookie-menu"), (hasBundles() ? item("bundles", "🎁", "Bundles") : "") + item("all", "🍪", "All cookies") +
+    (vc.length ? "<hr>" + vc.map(c => item(c.id, "✨", c.name)).join("") : ""));
+  // A title over the list when it's narrowed down
+  const head = $("view-head");
+  head.classList.toggle("hidden", view === "all" || view === "bundles");
+  paint(head, view === "all" || view === "bundles" ? ""
+    : `<h2>${esc((catOf(view) || {}).name || "")}</h2><button class="btn small" data-act="view" data-id="all">Show all</button>`);
 }
+function toggleCookieMenu(open) {
+  const m = $("cookie-menu"), want = open === undefined ? m.classList.contains("hidden") : open;
+  m.classList.toggle("hidden", !want);
+  $("cookies-btn").setAttribute("aria-expanded", String(want));
+  if (want) { renderViewMenu(); const on = m.querySelector('[aria-checked="true"]') || m.querySelector("button"); if (on) on.focus({ preventScroll: true }); }
+}
+document.addEventListener("click", e => {
+  if (!$("cookie-menu").classList.contains("hidden") && !e.target.closest("#cookie-menu, #cookies-btn")) toggleCookieMenu(false);
+});
+document.addEventListener("keydown", e => {
+  const m = $("cookie-menu");
+  if (m.classList.contains("hidden")) return;
+  if (e.key === "Escape") { toggleCookieMenu(false); $("cookies-btn").focus(); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    const items = [...m.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+  }
+});
+
+// ---------- Bundles ----------
+function collage(ids) {
+  const list = [...new Set(ids)].slice(0, 4);
+  return `<div class="collage n${list.length}" aria-hidden="true">${list.map(id => photos[id]
+    ? `<span><img src="${esc(photos[id])}" alt=""></span>` : "<span>🍪</span>").join("")}</div>`;
+}
+function setCard(st) {
+  const inCart = setInCart(st.id), room = setRoom(st), avail = room + inCart, save = setValue(st) - st.price;
+  const buy = !shopOpen ? '<p class="sub">Orders are closed</p>'
+    : inCart ? `<div class="stepper">
+        <button data-act="set-rm" data-id="${esc(st.id)}" aria-label="One less ${esc(st.name)}">−</button>
+        <span aria-live="polite">${inCart}</span>
+        <button data-act="set-add" data-id="${esc(st.id)}" ${room <= 0 ? "disabled" : ""} aria-label="One more ${esc(st.name)}">+</button></div>`
+    : `<button class="btn primary add" data-act="set-add" data-id="${esc(st.id)}" ${avail <= 0 ? "disabled" : ""} aria-label="Add ${esc(st.name)}">${avail <= 0 ? "Sold out" : "Add bundle"}</button>`;
+  return `<article class="bcard ${avail <= 0 ? "out" : ""}" data-bundle="${esc(st.id)}">
+    ${collage(st.items.map(i => i.id))}
+    <div class="badges">${avail <= 0 ? '<span class="stock-badge out">Sold out</span>' : avail <= 3 ? `<span class="stock-badge low">Only ${avail} left</span>` : "<span></span>"}
+      ${save > 0 ? `<span class="save-badge">Save ${peso(save)}</span>` : ""}</div>
+    <div class="bbody">
+      <div class="btop"><h3>${esc(st.name)}</h3><span class="bprice">${peso(st.price)}</span></div>
+      <p class="bitems">${st.items.map(i => i.qty + " " + esc(nameOf(flavorById(i.id)))).join(", ")}</p>
+      ${st.desc ? `<p class="desc">${esc(st.desc)}</p>` : ""}
+      <div class="buy">${buy}</div>
+    </div>
+  </article>`;
+}
+function byoCard() {
+  const pics = menuOrder().filter(f => left(f) > 0).slice(0, 4);
+  const art = [0, 1, 2, 3, 4, 5].map(k => k < Math.min(pics.length, 3)
+    ? `<span>${photos[pics[k].id] ? `<img src="${esc(photos[pics[k].id])}" alt="">` : "🍪"}</span>` : '<span class="empty"></span>').join("");
+  const mineN = bcart.filter(x => x.kind === "byo").length;
+  return `<article class="bcard byo">
+    <div class="collage byo-art" aria-hidden="true">${art}</div>
+    <div class="bbody">
+      <div class="btop"><h3>Build your own box</h3></div>
+      <p class="desc">Fill a box with any cookies you like.</p>
+      ${mineN ? `<p class="also">${plural(mineN, "box", "boxes")} in your order</p>` : ""}
+      <div class="size-btns">${shopOpen ? bundles.byo.sizes.map(z => `<button class="btn primary" data-act="byo-start" data-id="${esc(z.id)}">Box of ${z.count}, ${peso(z.price)}</button>`).join("")
+        : '<p class="sub">Orders are closed</p>'}</div>
+    </div>
+  </article>`;
+}
+function renderBundles() {
+  const show = loaded && (view === "all" || view === "bundles") && hasBundles();
+  $("bundles").classList.toggle("hidden", !show);
+  $("bundle-list").className = "bundle-list " + (view === "bundles" ? "stack" : "row");
+  $("bundles-sub").textContent = view === "bundles" ? "Cookie boxes at a better price, or build your own." : "Cookie boxes at a better price. Swipe for more.";
+  paint($("bundle-list"), show ? bundles.sets.map(setCard).join("") + (bundles.byo.on ? byoCard() : "") : "");
+  $("cookies-title").classList.toggle("hidden", !(show && view === "all"));
+}
+
+// ---------- Build your own box (bottom sheet) ----------
+function openBuilder(sizeId, key) {
+  const was = key ? bcart.find(x => x.key === key) : null;
+  draft = { key: key || "", sizeId: was ? was.id : sizeId, picks: Object.assign({}, was ? was.picks : {}) };
+  $("builder").showModal();
+  $("builder-list")._html = null;
+  renderBuilder();
+}
+// Most of one cookie the box can take: stock left after the cart and other bundles, and max per order.
+function pickRoom(f) {
+  let r = left(f) - (cart[f.id] || 0) - bundleUse(f.id, draft.key);
+  if (f.max) r = Math.min(r, f.max - (cart[f.id] || 0) - pickUse(f.id, draft.key));
+  return Math.max(0, r);
+}
+function renderBuilder() {
+  if (!draft || !$("builder").open) return;
+  const size = sizeById(draft.sizeId) || bundles.byo.sizes[0];
+  if (!size) { $("builder").close(); return; }
+  draft.sizeId = size.id;
+  // Cookies that left the menu drop out of the box.
+  Object.keys(draft.picks).forEach(id => { if (!flavorById(id) || !draft.picks[id]) delete draft.picks[id]; });
+  const count = pickCount(draft.picks), list = menuOrder();
+  paint($("builder-sizes"), bundles.byo.sizes.map(z => `<button class="chip ${z.id === size.id ? "on" : ""}" data-act="byo-size" data-id="${esc(z.id)}" aria-pressed="${z.id === size.id}">Box of ${z.count}<span>${peso(z.price)}</span></button>`).join(""));
+  const filled = list.flatMap(f => Array(draft.picks[f.id] || 0).fill(f));
+  paint($("builder-slots"), Array.from({ length: Math.max(size.count, filled.length) }, (_, k) => {
+    const f = filled[k];
+    return f ? `<button data-act="byo-rm" data-id="${esc(f.id)}" title="Take out one ${esc(nameOf(f))}">${photos[f.id] || photos[f.parent] ? `<img src="${esc(photos[f.id] || photos[f.parent])}" alt="">` : "🍪"}</button>` : "<span></span>";
+  }).join(""));
+  const cEl = $("builder-count");
+  cEl.className = "builder-count" + (count === size.count ? " full" : count > size.count ? " over" : "");
+  cEl.textContent = count === size.count ? "Your box is full!" : count > size.count ? `Too many: take out ${count - size.count} to fit a box of ${size.count}.`
+    : `${count} of ${size.count} picked`;
+  paint($("builder-list"), list.map(f => {
+    const q = draft.picks[f.id] || 0, room = pickRoom(f), src = photos[f.id] || photos[f.parent];
+    return `<li class="${room <= 0 && !q ? "none" : ""}"><span class="fthumb">${src ? `<img src="${esc(src)}" alt="">` : "🍪"}</span>
+      <span class="pname"><strong>${esc(nameOf(f))}</strong><small>${room <= 0 && !q ? "Sold out" : peso(f.price) + " each" + (room <= 3 ? ", " + room + " left" : "")}</small></span>
+      <span class="stepper sm">
+        <button data-act="byo-rm" data-id="${esc(f.id)}" aria-label="One less ${esc(nameOf(f))}" aria-disabled="${q <= 0}">−</button>
+        <span>${q}</span>
+        <button data-act="byo-add" data-id="${esc(f.id)}" aria-label="One more ${esc(nameOf(f))}" aria-disabled="${q >= room || count >= size.count}">+</button>
+      </span></li>`;
+  }).join("") || '<li class="empty">No cookies on the menu right now.</li>');
+  const separately = list.reduce((t, f) => t + (draft.picks[f.id] || 0) * Number(f.price), 0);
+  $("builder-save").textContent = count === size.count && separately > size.price
+    ? `Separately ${peso(separately)}. You save ${peso(separately - size.price)}.` : "Tap a cookie in the box to take it out.";
+  const done = $("builder-done");
+  done.textContent = (draft.key ? "Update box, " : "Add box, ") + peso(size.price);
+  done.disabled = count !== size.count;
+}
+$("builder").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
 const catTags = f => {
   const mine = cats.filter(c => c.flavors.includes(f.id)).slice(0, 3);
   return mine.length ? `<div class="cat-tags">${mine.map(c => `<span class="cat-tag">${esc(c.name)}</span>`).join("")}</div>` : "";
@@ -1199,6 +1523,8 @@ const catTags = f => {
 
 function renderMenu(force) {
   const menu = $("menu");
+  menu.classList.toggle("hidden", view === "bundles");
+  if (view === "bundles") { paint(menu, ""); return; }
   if (!loaded) { paint(menu, SKELETON); return; }
   const tops = flavors.filter(f => !mainOf(f) && inCat(f));
   if (!tops.length) {
@@ -1237,7 +1563,7 @@ function renderMenu(force) {
 }
 
 function renderSoon() {
-  const list = soon.filter(inCat);
+  const list = view === "bundles" ? [] : soon.filter(inCat);
   $("soon").classList.toggle("hidden", !list.length);
   paint($("soon-list"), list.map(f => {
     const src = photos[f.id] || "", voted = myVotes.includes(f.id);
@@ -1264,7 +1590,9 @@ function popCount(id) {
 
 function showCTab(t) {
   ctab = t;
-  ["menu", "mine", "past"].forEach(x => $("ctab-" + x).classList.toggle("hidden", x !== t));
+  if (t === "past") { t = "mine"; ordersView = "past"; }
+  ctab = t;
+  ["menu", "mine"].forEach(x => $("ctab-" + x).classList.toggle("hidden", x !== t));
   document.querySelectorAll("#shop-tabs button").forEach(b => b.classList.toggle("on", b.dataset.id === t));
   placePill($("shop-tabs"));
   reveal($("ctab-" + t));
@@ -1280,18 +1608,30 @@ function cartLines() {
 let checkoutInView = false;
 function renderCart() {
   const lines = cartLines();
-  const sub = lines.reduce((s, l) => s + l.sum, 0), count = lines.reduce((s, l) => s + l.q, 0);
+  const sub = lines.reduce((s, l) => s + l.sum, 0), loose = lines.reduce((s, l) => s + l.q, 0);
+  const bsub = bcart.reduce((t, x) => t + bundlePrice(x), 0), bcount = bcart.reduce((t, x) => t + bundleCookies(x), 0);
+  const count = loose + bcount;
   const pickedBox = boxes.find(b => b.id === boxChoice);
-  const bx = pickedBox && count ? boxCalc(pickedBox, count) : null;
-  const total = sub + (bx ? bx.total : 0);
-  paint($("cart"), lines.length
-    ? `<ul class="lines">${lines.map(l => `<li><span>${esc(nameOf(l.f))} × ${l.q}</span><span>${peso(l.sum)}</span></li>`).join("")}
+  const bx = pickedBox && loose ? boxCalc(pickedBox, loose) : null;
+  const total = sub + bsub + (bx ? bx.total : 0);
+  const bline = x => {
+    if (x.kind === "set") {
+      const st = setById(x.id);
+      return `<li><span>${esc(st.name)} × ${x.qty}<small class="cart-sub">${esc(st.items.map(i => i.qty * x.qty + " " + nameOf(flavorById(i.id))).join(", "))}</small></span><span>${peso(st.price * x.qty)}</span></li>`;
+    }
+    const z = sizeById(x.id);
+    return `<li><span>Box of ${z.count}<small class="cart-sub">${esc(picksText(x.picks))}</small>
+      <span class="linkbtns"><button class="linkbtn" data-act="byo-edit" data-id="${esc(x.key)}">Change</button><button class="linkbtn danger" data-act="byo-del" data-id="${esc(x.key)}">Remove</button></span></span>
+      <span>${peso(z.price)}</span></li>`;
+  };
+  paint($("cart"), lines.length || bcart.length
+    ? `<ul class="lines">${bcart.map(bline).join("")}${lines.map(l => `<li><span>${esc(nameOf(l.f))} × ${l.q}</span><span>${peso(l.sum)}</span></li>`).join("")}
        ${bx ? `<li><span>${esc(pickedBox.name)} × ${bx.qty}<small>${esc(boxRule(pickedBox))}</small></span><span>${peso(bx.total)}</span></li>` : ""}</ul>
        <p class="total-row"><span>Total</span><strong>${peso(total)}</strong></p>`
-    : '<p class="empty">Tap Add on a cookie to put it here.</p>');
-  renderBoxChoice(count);
+    : '<p class="empty">Tap Add on a cookie or bundle to put it here.</p>');
+  renderBoxChoice(loose);
   renderDeliverChoice();
-  $("place").disabled = !lines.length || (delivery.on && !delivery.dates.length);
+  $("place").disabled = (!lines.length && !bcart.length) || (delivery.on && !delivery.dates.length);
   $("bar-text").textContent = plural(count, "cookie", "cookies") + ", " + peso(total);
   const showBar = !!count && !checkoutInView && !isOwnerView() && ctab === "menu";
   $("bar").classList.toggle("show", showBar);
@@ -1311,12 +1651,12 @@ function renderDeliverChoice() {
 
 function renderBoxChoice(count) {
   const wrap = $("box-choice");
-  if (!boxes.length) { paint(wrap, ""); return; }
+  if (!boxes.length || (!count && bcart.length)) { paint(wrap, ""); return; } // bundles come in their own box
   const opt = (value, name, small, price) => `<label class="pack-opt ${boxChoice === value ? "on" : ""}">
       <input type="radio" name="box" value="${esc(value)}" ${boxChoice === value ? "checked" : ""}>
       <span class="pack-text"><strong>${esc(name)}</strong><small>${small}</small></span>${price}</label>`;
   const hadFocus = wrap.contains(document.activeElement);
-  paint(wrap, `<fieldset class="pack"><legend>Packaging</legend>
+  paint(wrap, `<fieldset class="pack"><legend>Packaging${bcart.length ? '<small class="cart-sub">For your single cookies. Bundles come in their own box.</small>' : ""}</legend>
       ${opt("", "No box", "Free", "")}
       ${boxes.map(b => {
         const c = count ? boxCalc(b, count) : null;
@@ -1327,12 +1667,21 @@ function renderBoxChoice(count) {
   if (hadFocus && !wrap.contains(document.activeElement)) { const r = wrap.querySelector("input:checked"); if (r) r.focus(); }
 }
 
+// "Duo × 2, Box of 6, S'mores × 2" (bundle cookies aren't listed one by one).
+const looseItems = o => parseItems(o.items).filter(i => i.b === undefined);
+const orderBundles = o => Array.isArray(o.bundles) ? o.bundles : [];
+function orderSummary(o) {
+  return orderBundles(o).map(x => esc(x.name) + (x.qty > 1 ? " × " + x.qty : ""))
+    .concat(looseItems(o).map(i => `${esc(i.flavor)} × ${i.qty}`)).join(", ") + (o.box ? ", " + esc(o.box.name) + " × " + o.box.qty : "");
+}
+const bundleContents = x => x.contents.map(c => c.qty * x.qty + " " + c.flavor).join(", ");
+
 function mineCard(o) {
   const st = o.status || "pending", items = parseItems(o.items), id = esc(o.id);
   return `<article class="order">
     <div class="order-top"><div><h3>Order ${shortId(o.id)}</h3><p class="sub">${when(o.createdAt)}</p></div>${badge(st)}</div>
     ${o.deliverOn && st !== "cancelled" ? `<p class="deliver">Delivery: <strong>${esc(dayLabel(o.deliverOn))}</strong></p>` : ""}
-    <p class="items">${items.map(i => `${esc(i.flavor)} × ${i.qty}`).join(", ")}${o.box ? ", " + esc(o.box.name) + " × " + o.box.qty : ""}</p>
+    <p class="items">${orderSummary(o)}</p>
     <p class="total-row"><span>Total${st === "cancelled" ? "" : payTag(o)}</span><strong>${peso(o.total)}</strong></p>
     ${o.note ? `<p class="note"><strong>From the baker:</strong> ${esc(o.note)}</p>` : ""}
     ${st === "cancelled" || o.paid ? ""
@@ -1351,7 +1700,7 @@ function mineCard(o) {
 }
 
 function editMax(o, f) {
-  const orig = (parseItems(o.items).find(i => i.id === f.id) || {}).qty || 0;
+  const orig = looseItems(o).filter(i => i.id === f.id).reduce((t, i) => t + (Number(i.qty) || 0), 0);
   const most = left(f) + Number(orig);
   return f.max ? Math.min(most, f.max) : most;
 }
@@ -1374,6 +1723,19 @@ function editCard(o) {
       </span></li>`;
   }).join("");
   const count = Object.values(editQty).reduce((s, q) => s + (q || 0), 0);
+  const brows = editBundles.map((x, k) => {
+    const orig = orderBundles(o)[x.k] || x;
+    total += Number(x.price) * x.qty;
+    if (x.kind === "byo") return `<li><span>${esc(x.name)}<small>${esc(bundleContents(x))}</small></span>
+      <span class="edit-b">${peso(x.price)}<button class="linkbtn danger" data-act="eb-del" data-id="${k}">Remove</button></span></li>`;
+    const st = setById(x.id), most = (Number(orig.qty) || 0) + (st ? setRoom(st) : 0);
+    return `<li><span>${esc(x.name)}<small>${peso(x.price)} each, ${esc(x.contents.map(c => c.qty + " " + c.flavor).join(", "))}</small></span>
+      <span class="stepper">
+        <button data-act="eb-rm" data-id="${k}" ${x.qty <= 0 ? "disabled" : ""} aria-label="One less ${esc(x.name)}">−</button>
+        <span>${x.qty}</span>
+        <button data-act="eb-add" data-id="${k}" ${x.qty >= most ? "disabled" : ""} aria-label="One more ${esc(x.name)}">+</button>
+      </span></li>`;
+  }).join("");
   const keepOpt = o.box && !boxes.some(b => b.id === o.box.id);
   const boxNow = editBox === "keep" ? o.box : boxes.find(b => b.id === editBox);
   if (boxNow && count) total += boxCalc(boxNow, count).total;
@@ -1389,6 +1751,7 @@ function editCard(o) {
     </select></label>` : "";
   return `<article class="order">
     <h3>Edit order ${shortId(o.id)}</h3>
+    ${brows ? `<p class="sub" style="margin-top:10px">Bundles</p><ul class="lines" style="margin-top:4px">${brows}</ul><p class="sub" style="margin-top:10px">Single cookies</p>` : ""}
     <ul class="lines" style="margin-top:8px">${rows}</ul>
     ${boxPicker}
     ${datePicker}
@@ -1408,9 +1771,14 @@ function renderMine() {
   const now = list.filter(o => !isPast(o)), past = list.filter(isPast);
   $("count-mine").textContent = now.length;
   $("count-mine").classList.toggle("hidden", !now.length);
+  $("count-now").textContent = now.length;
+  $("count-now").classList.toggle("hidden", !now.length);
+  $("orders-now").classList.toggle("hidden", ordersView !== "now");
+  $("orders-past").classList.toggle("hidden", ordersView !== "past");
+  document.querySelectorAll(".orders-seg button").forEach(b => { b.classList.toggle("on", b.dataset.id === ordersView); b.setAttribute("aria-pressed", String(b.dataset.id === ordersView)); });
   if (editing && !list.some(o => o.id === editing && (o.status || "pending") === "pending")) editing = null;
   paint($("mine-list"), now.map(o => (editing === o.id ? editCard(o) : mineCard(o))).join("")
-    || '<p class="empty">Nothing on the way right now.</p><button class="btn small" data-act="ctab" data-id="menu">Browse the menu</button>');
+    || '<p class="empty">Nothing on the way right now.</p><button class="btn small" data-act="ctab" data-id="menu">Browse cookies</button>');
   paint($("past-list"), past.map(mineCard).join("") || '<p class="empty">Finished orders show up here.</p>');
   if (openAfterPlace) {
     const o = mine.find(x => x.id === openAfterPlace);
@@ -1424,27 +1792,31 @@ $("place").onclick = async () => {
   const name = $("name").value.trim();
   if (!name) { $("msg").textContent = "Enter your name so the baker knows whose order it is."; $("name").focus(); return; }
   const items = cartLines().map(l => ({ id: l.f.id, qty: l.q }));
-  if (!items.length) { $("msg").textContent = "Add at least one cookie."; return; }
+  const bl = bcart.map(x => x.kind === "set" ? { id: x.id, qty: x.qty }
+    : { id: x.id, picks: Object.keys(x.picks).filter(k => x.picks[k] > 0).map(k => ({ id: k, qty: x.picks[k] })) });
+  if (!items.length && !bl.length) { $("msg").textContent = "Add at least one cookie."; return; }
   if (delivery.on && !deliverPick) { $("msg").textContent = "Pick a delivery date."; if ($("deliver-on")) $("deliver-on").focus(); return; }
   $("msg").textContent = "";
   $("place").disabled = true;
   const conf = startConfirm();
   try {
-    const d = await api({ action: "order", name, items, box: boxChoice, deliverOn: deliverPick });
+    const d = await api({ action: "order", name, items, bundles: bl, box: boxChoice, deliverOn: deliverPick });
     if (d.error) { await conf.fail(d.error); return; }
     try { localStorage.setItem("myName", name); } catch (_) {}
     setMyIds([...myIds(), d.id]);
     cart = {};
+    bcart = [];
     deliverPick = "";
     const refresh = loadShop().catch(() => {});
     await conf.ok(shortId(d.id), refresh);
+    ordersView = "now";
     showCTab("mine");
     openAfterPlace = d.id;
     renderMine();
   } catch (_) {
     await conf.fail("Couldn't reach the shop. Check your connection and try again.");
   } finally {
-    $("place").disabled = !cartLines().length;
+    $("place").disabled = !cartLines().length && !bcart.length;
   }
 };
 
@@ -1522,7 +1894,7 @@ function showReceipt(o, owner, heading) {
       ${st !== "cancelled" ? `<div><dt>Payment</dt><dd>${payTag(o)}</dd></div>` : ""}
     </dl>
     <hr class="cut">
-    <ul class="lines r-lines">${items.map(i => {
+    <ul class="lines r-lines">${orderBundles(o).map(x => `<li><span>${esc(x.name)}<small>${x.qty} × ${peso(x.price)}</small><small>${esc(bundleContents(x))}</small></span><span>${peso(x.qty * x.price)}</span></li>`).join("")}${items.filter(i => i.b === undefined).map(i => {
       const has = i.price !== undefined && i.price !== "";
       return `<li><span>${esc(i.flavor)}<small>${has ? i.qty + " × " + peso(i.price) : "Qty " + i.qty}</small></span><span>${has ? peso(i.qty * i.price) : ""}</span></li>`;
     }).join("")}${o.box ? `<li><span>${esc(o.box.name)}<small>${o.box.qty} × ${peso(o.box.price)}</small></span><span>${peso(o.box.total)}</span></li>` : ""}</ul>
@@ -1595,7 +1967,12 @@ async function loadOwner() {
   applyOwner(d, bv);
   setLive(true);
 }
+let ownerBundles = { sets: [], byo: { on: false, sizes: [] } }, bdDraft = null, bdDelArmed = null, byoDraft = null, byoDirty = false;
 function applyOwner(d, bv) {
+  if (d.bundles) {
+    ownerBundles = d.bundles;
+    if (!byoDirty) byoDraft = JSON.parse(JSON.stringify(ownerBundles.byo));
+  }
   orders = d.orders || [];
   ownerFl = d.flavors || [];
   if (d.boxes) ownerBoxes = d.boxes;
@@ -1618,7 +1995,8 @@ function ownerOrderCard(o) {
     <div class="order-top"><div><h3>${esc(o.name)}</h3><p class="sub">${when(o.createdAt)}, order ${shortId(o.id)}</p></div>${badge(st)}</div>
     ${o.deliverOn || ownerDelivery.on ? `<div class="deliver-row"><span>Delivery <strong>${o.deliverOn ? esc(dayLabel(o.deliverOn)) : "not picked"}</strong></span>
       <input type="date" data-deliver="${id}" value="${esc(o.deliverOn || "")}" aria-label="Change delivery date for ${esc(o.name)}"></div>` : ""}
-    <ul class="lines" style="margin-top:8px">${parseItems(o.items).map(i =>
+    <ul class="lines" style="margin-top:8px">${orderBundles(o).map(x =>
+      `<li><span>${esc(x.name)} × ${x.qty}<small>${esc(bundleContents(x))}</small></span><span>${peso(x.qty * x.price)}</span></li>`).join("")}${looseItems(o).map(i =>
       `<li><span>${esc(i.flavor)} × ${i.qty}</span><span>${i.price !== undefined ? peso(i.qty * i.price) : ""}</span></li>`).join("")}
       ${o.box ? `<li><span>${esc(o.box.name)} × ${o.box.qty}</span><span>${peso(o.box.total)}</span></li>` : ""}</ul>
     <p class="total-row"><span>Total</span><strong>${peso(o.total)}</strong></p>
@@ -1676,6 +2054,7 @@ function renderOwner() {
     </button>`).join("") || (done.length ? "" : '<p class="empty">Completed orders show up here as receipts.</p>'));
 
   // While a row is being dragged (or its new order is saving), leave these lists alone.
+  renderBundleAdmin();
   if (!dragLock) {
     renderBoxList();
     renderCatList();
@@ -2125,6 +2504,117 @@ async function changeDeliverOn(id, date) {
   await loadOwner();
 }
 
+// ---------- Bundles (owner) ----------
+// Whether customers can order a cookie right now (same rule as the script: visibility, and the live drop when drops are on).
+function ownerOnMenu(f) {
+  const main = ownerMain(f), top = main || f;
+  if (ownerDrops.on) {
+    const cur = ownerDrops.drops.find(x => x.id === ownerDrops.current);
+    if (!cur || !cur.flavors.includes(top.id) || visOf(top) === "hidden") return false;
+    return main ? visOf(f) === "menu" : true;
+  }
+  return visOf(f) === "menu" && (!main || visOf(main) === "menu");
+}
+function bundleMath(items) {
+  let worth = 0, cost = 0, noCost = false, n = 0;
+  items.forEach(i => {
+    const f = ownerFl.find(x => x.id === i.id); if (!f) return;
+    n += i.qty; worth += Number(f.price) * i.qty;
+    if (f.cost === null || f.cost === undefined) noCost = true; else cost += Number(f.cost) * i.qty;
+  });
+  return { worth, cost, noCost, n };
+}
+const ownerThumbs = ids => `<div class="collage n${Math.min(4, new Set(ids).size)}" aria-hidden="true">${[...new Set(ids)].slice(0, 4).map(id =>
+  ownerPhotos && ownerPhotos[id] ? `<span><img src="${esc(ownerPhotos[id])}" alt=""></span>` : "<span>🍪</span>").join("")}</div>`;
+function renderBundleAdmin() {
+  paint($("bd-list"), ownerBundles.sets.map(b => {
+    const m = bundleMath(b.items), gone = b.items.filter(i => !ownerFl.some(f => f.id === i.id));
+    const off = b.items.map(i => ownerFl.find(f => f.id === i.id)).filter(f => f && !ownerOnMenu(f));
+    const state = !b.on ? '<p class="bd-state no">Turned off</p>'
+      : gone.length ? '<p class="bd-state no">Not showing: a cookie in it was deleted. Edit it.</p>'
+      : off.length ? `<p class="bd-state no">Not showing: ${esc(off.map(ownerName).join(", "))} ${off.length === 1 ? "isn't" : "aren't"} on the menu</p>`
+      : '<p class="bd-state ok">Showing to customers</p>';
+    return `<div class="bd-row ${b.on ? "" : "is-off"}">
+      <div class="bd-info">${ownerThumbs(b.items.map(i => i.id))}
+        <div class="order-top"><div><strong>${esc(b.name)}</strong> ${peso(b.price)}
+          <span class="sub">${esc(b.items.map(i => { const f = ownerFl.find(x => x.id === i.id); return i.qty + " " + (f ? ownerName(f) : "deleted cookie"); }).join(", "))}</span>
+          <span class="sub">${m.worth > b.price ? "Customers save " + peso(m.worth - b.price) + ". " : ""}${m.noCost ? "" : "Profit " + peso(+(b.price - m.cost).toFixed(2)) + " per bundle."}</span>
+          ${state}</div></div></div>
+      <div class="actions">
+        <button class="btn small" data-act="bd-toggle" data-id="${esc(b.id)}">${b.on ? "Turn off" : "Turn on"}</button>
+        <button class="btn small" data-act="bd-edit" data-id="${esc(b.id)}">Edit</button>
+        <button class="btn small ghost danger" data-act="bd-del" data-id="${esc(b.id)}">${bdDelArmed === b.id ? "Tap again" : "Delete"}</button>
+      </div></div>`;
+  }).join("") || (bdDraft ? "" : '<p class="empty">No bundles yet. Tap Add bundle to make one, like a Holiday box of 6.</p>'));
+  // Build your own
+  const byo = byoDraft || ownerBundles.byo;
+  paint($("byo-seg"), `<button type="button" data-act="byo-on" data-id="on" class="${byo.on ? "on" : ""}" aria-pressed="${byo.on}">On</button>
+    <button type="button" data-act="byo-on" data-id="off" class="${byo.on ? "" : "on"}" aria-pressed="${!byo.on}">Off</button>`);
+  $("byo-state").textContent = byo.on ? "Customers can fill a box with any cookies on the menu, at the price you set."
+    : "Turn on to let customers fill a box with any cookies on the menu.";
+  if (!$("byo-sizes").contains(document.activeElement)) renderByoSizes();
+  $("byo-save").classList.toggle("hidden", !byoDirty);
+}
+function renderByoSizes() {
+  const byo = byoDraft || ownerBundles.byo;
+  paint($("byo-sizes"), byo.sizes.map((z, k) => `<div class="size-row">
+      <label class="field"><span>Cookies</span><input type="number" inputmode="numeric" min="2" max="48" data-byo="${k}" data-key="count" value="${esc(z.count)}"></label>
+      <label class="field"><span>Price (₱)</span><input type="number" inputmode="decimal" min="0" step="any" data-byo="${k}" data-key="price" value="${esc(z.price)}"></label>
+      <button class="btn ghost danger" type="button" data-act="byo-size-del" data-id="${k}" aria-label="Remove the box of ${esc(z.count)}">Remove</button>
+    </div>`).join("") || '<p class="sub" style="margin-top:10px">No sizes yet. Add one, like a box of 6.</p>');
+}
+document.addEventListener("input", e => {
+  const k = e.target.dataset && e.target.dataset.byo;
+  if (k === undefined || !byoDraft) return;
+  const z = byoDraft.sizes[Number(k)]; if (!z) return;
+  z[e.target.dataset.key] = e.target.value === "" ? "" : Number(e.target.value);
+  byoDirty = true;
+  $("byo-save").classList.remove("hidden");
+});
+function renderBundleForm() {
+  const d = bdDraft;
+  if (!d) { paint($("bd-form"), ""); return; }
+  const list = ownerFl.filter(f => !ownerMain(f)).flatMap(t => [t, ...ownerFl.filter(v => v.parent === t.id)]);
+  const items = Object.keys(d.qty).filter(id => d.qty[id] > 0).map(id => ({ id, qty: d.qty[id] }));
+  const m = bundleMath(items), price = Number(d.price) || 0;
+  paint($("bd-form"), `<div class="bd-form">
+    <h3>${d.id ? "Edit bundle" : "New bundle"}</h3>
+    <div class="two">
+      <label class="field"><span>Name</span><input id="bd-name" maxlength="40" placeholder="Holiday box" value="${esc(d.name)}"></label>
+      <label class="field"><span>Price (₱)</span><input id="bd-price" type="number" inputmode="decimal" min="0" step="any" placeholder="300" value="${esc(d.price)}"></label>
+    </div>
+    <label class="field"><span>Short description</span><input id="bd-desc" maxlength="140" placeholder="Optional, like Perfect for gifting" value="${esc(d.desc)}"></label>
+    <div class="field"><span>Cookies in this bundle (${m.n})</span>
+      <ul class="bd-picks">${list.map(f => {
+        const q = d.qty[f.id] || 0;
+        return `<li><span class="fthumb">${thumbHtml(f)}</span><span class="pname">${esc(ownerName(f))}<small>${peso(f.price)} each${ownerOnMenu(f) ? "" : ", not on the menu now"}</small></span>
+          <span class="stepper sm"><button type="button" data-act="bd-rm" data-id="${esc(f.id)}" aria-label="One less ${esc(ownerName(f))}" aria-disabled="${q <= 0}">−</button>
+          <span>${q}</span><button type="button" data-act="bd-add" data-id="${esc(f.id)}" aria-label="One more ${esc(ownerName(f))}">+</button></span></li>`;
+      }).join("") || '<li class="sub">Add flavors first.</li>'}</ul></div>
+    <p class="bd-sum">${m.n ? `${plural(m.n, "cookie", "cookies")}, worth ${peso(m.worth)} on their own.` : "Pick the cookies that go in it."}
+      ${m.n && price ? (m.worth > price ? ` Customers save ${peso(+(m.worth - price).toFixed(2))}.` : " That's not cheaper than buying them one by one.") : ""}
+      ${m.n && price && !m.noCost ? ` Your cost ${peso(+m.cost.toFixed(2))}, profit ${peso(+(price - m.cost).toFixed(2))}.` : ""}</p>
+    <p class="msg" id="bd-msg" role="status"></p>
+    <div class="actions"><button class="btn primary grow" type="button" data-act="bd-save">Save bundle</button><button class="btn" type="button" data-act="bd-cancel">Cancel</button></div>
+  </div>`);
+}
+function readBundleForm() {
+  if (!bdDraft || !$("bd-name")) return;
+  bdDraft.name = $("bd-name").value.trim();
+  bdDraft.price = $("bd-price").value;
+  bdDraft.desc = $("bd-desc").value.trim();
+}
+async function saveBundles(sets, byo, okMsg) {
+  const d = await api({ action: "setBundles", sets, byo });
+  if (d.error) { toast(d.error === "Unknown action" ? "Update the Apps Script first." : d.error, 3500); return false; }
+  ownerBundles = d.bundles;
+  if (okMsg) toast(okMsg);
+  renderBundleAdmin();
+  photosAt = 0;
+  return true;
+}
+const plainSets = () => ownerBundles.sets.map(b => ({ id: b.id, name: b.name, desc: b.desc, price: b.price, on: b.on, items: b.items }));
+
 function renderBoxList() {
   paint($("box-list"), ownerBoxes.map(b => `<div class="box-row ${b.on ? "" : "is-off"}" data-sort-id="${esc(b.id)}">
       <div class="order-top"><div><strong>${esc(b.name)}</strong>
@@ -2192,6 +2682,19 @@ function salesSummary(comp) {
   const byFlavor = new Map();
   let costs = 0, cookies = 0;
   const missing = new Set();
+  let anyBundles = false;
+  const bundleRow = x => {
+    const key = "__b:" + (x ? (x.kind === "byo" ? "byo" : x.id) : "?");
+    const r = byFlavor.get(key) || { name: !x ? "Bundles" : x.kind === "byo" ? "Build your own boxes" : x.name, qty: 0, sales: 0, cost: 0, noCost: false, isBundle: true };
+    byFlavor.set(key, r);
+    return r;
+  };
+  comp.forEach(o => orderBundles(o).forEach(x => {
+    anyBundles = true;
+    const r = bundleRow(x);
+    r.qty += Number(x.qty) || 0;
+    r.sales += (Number(x.price) || 0) * (Number(x.qty) || 0);
+  }));
   comp.forEach(o => parseItems(o.items).forEach(i => {
     const key = String(i.id), now = ownerFl.find(f => f.id === key);
     const row = byFlavor.get(key) || { name: now ? ownerName(now) : i.flavor, qty: 0, sales: 0, cost: 0, noCost: false };
@@ -2199,6 +2702,16 @@ function salesSummary(comp) {
     const price = i.price !== undefined && i.price !== "" ? Number(i.price) : (now ? now.price : 0);
     const cost = i.cost !== undefined && i.cost !== null && i.cost !== "" ? Number(i.cost)
       : (now && now.cost !== null && now.cost !== undefined ? Number(now.cost) : null);
+    if (i.b !== undefined) {
+      // A cookie inside a bundle: it counts as sold here, but its money and cost belong to the bundle's row.
+      row.qty += qty;
+      cookies += qty;
+      byFlavor.set(key, row);
+      const r = bundleRow(orderBundles(o)[i.b]);
+      if (cost === null) { r.noCost = true; missing.add(row.name); }
+      else { r.cost += qty * cost; costs += qty * cost; }
+      return;
+    }
     row.qty += qty;
     row.sales += qty * price;
     if (cost === null) { row.noCost = true; missing.add(row.name); }
@@ -2220,14 +2733,16 @@ function salesSummary(comp) {
   });
   const money = n => peso(Math.round(n * 100) / 100);
   const allCosts = !missing.size, profit = sales - costs;
-  const list = [...byFlavor.values()].sort((a, b) => (a.isBox ? 1 : 0) - (b.isBox ? 1 : 0) || b.qty - a.qty);
+  const rank = r => r.isBox ? 2 : r.isBundle ? 1 : 0;
+  const list = [...byFlavor.values()].sort((a, b) => rank(a) - rank(b) || b.qty - a.qty);
   return `<div class="stats">
       <div class="stat"><span>Sales</span><strong>${money(sales)}</strong></div>
       <div class="stat"><span>Costs</span><strong>${allCosts ? money(costs) : "–"}</strong></div>
       <div class="stat ${allCosts ? (profit >= 0 ? "profit" : "loss") : ""}"><span>Profit</span><strong>${allCosts ? money(profit) : "–"}</strong></div>
     </div>
     <p class="sub stats-note">From ${plural(comp.length, "completed order", "completed orders")}, ${plural(cookies, "cookie", "cookies")}.
-      ${allCosts ? "" : `Add a cost to ${[...missing].map(esc).join(", ")} in Flavors to see your full profit.`}</p>
+      ${allCosts ? "" : `Add a cost to ${[...missing].map(esc).join(", ")} in Flavors to see your full profit.`}
+      ${anyBundles ? "Sold counts cookies in bundles too. Their sales and profit are on the bundle rows." : ""}</p>
     <table class="flavor-table">
       <thead><tr><th>Flavor</th><th>Sold</th><th>Sales</th><th>Profit</th></tr></thead>
       <tbody>${list.map(r => `<tr><td>${esc(r.name)}</td><td>${r.qty}</td><td>${money(r.sales)}</td><td>${r.noCost ? "–" : money(r.sales - r.cost)}</td></tr>`).join("")}</tbody>
@@ -2812,7 +3327,8 @@ const acts = {
     const o = mine.find(x => x.id === id); if (!o) return;
     editing = id; cancelArmed = null; mineMsg[id] = "";
     editQty = {};
-    parseItems(o.items).forEach(i => (editQty[i.id] = Number(i.qty) || 0));
+    looseItems(o).forEach(i => (editQty[i.id] = (editQty[i.id] || 0) + (Number(i.qty) || 0)));
+    editBundles = orderBundles(o).map((x, k) => Object.assign({}, x, { k }));
     editBox = !o.box ? "" : boxes.some(b => b.id === o.box.id) ? o.box.id : "keep";
     editDeliver = o.deliverOn || "";
     renderMine();
@@ -2825,10 +3341,12 @@ const acts = {
   "eq-rm"(id) { editQty[id] = Math.max((editQty[id] || 0) - 1, 0); renderMine(); },
   async "save-edit"(id) {
     const items = Object.keys(editQty).filter(k => editQty[k] > 0).map(k => ({ id: k, qty: editQty[k] }));
-    if (!items.length) { mineMsg[id] = "Add at least one cookie, or cancel the order instead."; return renderMine(); }
+    const bl = editBundles.filter(x => x.qty > 0).map(x => x.kind === "byo"
+      ? { id: x.id, picks: x.contents.map(c => ({ id: c.id, qty: c.qty })) } : { id: x.id, qty: x.qty });
+    if (!items.length && !bl.length) { mineMsg[id] = "Add at least one cookie, or cancel the order instead."; return renderMine(); }
     mineMsg[id] = "Saving…"; renderMine();
     if (delivery.on && !editDeliver) { mineMsg[id] = "Pick a delivery date."; return renderMine(); }
-    const d = await api({ action: "editOrder", id, items, box: editBox === "keep" ? undefined : editBox,
+    const d = await api({ action: "editOrder", id, items, bundles: bl, box: editBox === "keep" ? undefined : editBox,
                           deliverOn: delivery.on ? editDeliver : undefined });
     mineMsg[id] = d.error || "";
     if (!d.error) { editing = null; toast("Order updated."); }
@@ -2842,14 +3360,89 @@ const acts = {
     if (!d.error) toast("Order cancelled.");
     await loadShop();
   },
-  ctab(id) { showCTab(id); },
+  ctab(id) { toggleCookieMenu(false); showCTab(id); },
   "confirm-close"() { $("confirm").close(); },
-  cat(id) { catPick = id; renderCatChips(); renderMenu(); renderSoon(); },
+  "cookies-menu"() {
+    const wasOpen = !$("cookie-menu").classList.contains("hidden");
+    if (ctab !== "menu") showCTab("menu");
+    toggleCookieMenu(!wasOpen);
+  },
+  view(id) {
+    view = id;
+    toggleCookieMenu(false);
+    if (ctab !== "menu") showCTab("menu");
+    renderViewMenu(); renderBundles(); renderMenu(); renderSoon();
+    reveal($("ctab-menu"));
+    const nav = $("shop-tabs");
+    if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: "start" });
+  },
+  "orders-view"(id) { ordersView = id; renderMine(); reveal($(id === "now" ? "orders-now" : "orders-past")); },
+  "set-add"(id) {
+    const st = setById(id); if (!st || setRoom(st) <= 0) return;
+    const x = bcart.find(b => b.kind === "set" && b.id === id);
+    if (x) x.qty++; else bcart.push({ key: "set-" + id, kind: "set", id, qty: 1 });
+    renderBundles(); renderMenu(); renderCart(); pop($("bar-text"));
+    const n = document.querySelector(`[data-bundle="${CSS.escape(id)}"] .stepper span`); if (n) pop(n);
+  },
+  "set-rm"(id) {
+    const x = bcart.find(b => b.kind === "set" && b.id === id); if (!x) return;
+    x.qty--;
+    if (x.qty <= 0) bcart = bcart.filter(b => b !== x);
+    renderBundles(); renderMenu(); renderCart();
+  },
+  "byo-start"(id) { openBuilder(id); },
+  "byo-edit"(key) { openBuilder(null, key); },
+  "byo-del"(key) { bcart = bcart.filter(x => x.key !== key); renderBundles(); renderMenu(); renderCart(); toast("Box removed."); },
+  "byo-close"() { $("builder").close(); },
+  "byo-size"(id) { draft.sizeId = id; renderBuilder(); },
+  "byo-add"(id) {
+    const f = flavorById(id), size = sizeById(draft.sizeId); if (!f || !size) return;
+    if ((draft.picks[id] || 0) >= pickRoom(f) || pickCount(draft.picks) >= size.count) return;
+    draft.picks[id] = (draft.picks[id] || 0) + 1;
+    renderBuilder();
+    const slot = $("builder-slots").children[pickCount(draft.picks) - 1]; if (slot) pop(slot);
+  },
+  "byo-rm"(id) {
+    if (!draft.picks[id]) return;
+    draft.picks[id]--;
+    if (!draft.picks[id]) delete draft.picks[id];
+    renderBuilder();
+  },
+  "byo-done"() {
+    const size = sizeById(draft.sizeId); if (!size || pickCount(draft.picks) !== size.count) return;
+    const was = draft.key && bcart.find(x => x.key === draft.key);
+    if (was) { was.id = size.id; was.picks = Object.assign({}, draft.picks); }
+    else bcart.push({ key: "byo-" + Date.now(), kind: "byo", id: size.id, picks: Object.assign({}, draft.picks) });
+    $("builder").close();
+    renderBundles(); renderMenu(); renderCart();
+    pop($("bar-text"));
+    toast(was ? "Box updated." : "Box of " + size.count + " added to your order.");
+  },
+  "eb-add"(k) { const x = editBundles[k]; if (x) { x.qty++; renderMine(); } },
+  "eb-rm"(k) { const x = editBundles[k]; if (x && x.qty > 0) { x.qty--; renderMine(); } },
+  "eb-del"(k) { editBundles.splice(Number(k), 1); renderMine(); },
   "order-again"(id) {
     const o = mine.find(x => x.id === id); if (!o) return;
     if (!shopOpen) return toast("Orders are closed right now. Try again when they open.", 3500);
     const missing = []; let lowered = false, added = 0;
-    parseItems(o.items).forEach(i => {
+    orderBundles(o).forEach(x => {
+      if (x.kind === "set") {
+        const st = setById(x.id), room = st ? setRoom(st) : 0;
+        if (!room) { missing.push(x.name); return; }
+        const q = Math.min(x.qty, room); if (q < x.qty) lowered = true;
+        const have = bcart.find(b => b.kind === "set" && b.id === x.id);
+        if (have) have.qty += q; else bcart.push({ key: "set-" + x.id, kind: "set", id: x.id, qty: q });
+        added += q;
+      } else {
+        const z = sizeById(x.id), picks = {};
+        x.contents.forEach(c => (picks[c.id] = c.qty));
+        const ok = bundles.byo.on && z && x.contents.every(c => { const f = flavorById(c.id); return f && capOf(f) >= c.qty; });
+        if (!ok) { missing.push(x.name); return; }
+        bcart.push({ key: "byo-" + Date.now() + "-" + added, kind: "byo", id: x.id, picks });
+        added++;
+      }
+    });
+    looseItems(o).forEach(i => {
       const f = flavorById(i.id), want = Number(i.qty) || 0;
       if (!f || capOf(f) <= 0) { missing.push(i.flavor); return; }
       const q = Math.min(want, capOf(f));
@@ -2858,10 +3451,11 @@ const acts = {
     });
     if (o.box && boxes.some(b => b.id === o.box.id)) boxChoice = o.box.id;
     showCTab("menu");
+    renderBundles();
     renderMenu();
     renderCart();
     if (added) acts["go-checkout"]();
-    toast(!added ? "None of those cookies are available right now."
+    toast(!added ? "None of those are available right now."
       : missing.length ? "Added what's available. " + missing.join(", ") + " isn't on the menu right now."
       : lowered ? "Added to your order. Some amounts were lowered to what's left."
       : "Added to your order." + (delivery.on ? " Pick a delivery date and place it." : ""), 4000);
@@ -3165,6 +3759,74 @@ const acts = {
     renderFormCats();
   },
   "box-new"() { openBoxForm(null); },
+  "bd-new"() { bdDraft = { id: "", name: "", price: "", desc: "", qty: {} }; renderBundleForm(); renderBundleAdmin(); $("bd-name").focus(); },
+  "bd-edit"(id) {
+    const b = ownerBundles.sets.find(x => x.id === id); if (!b) return;
+    bdDraft = { id: b.id, name: b.name, price: b.price, desc: b.desc || "", on: b.on, qty: {} };
+    b.items.forEach(i => (bdDraft.qty[i.id] = i.qty));
+    renderBundleForm();
+    $("bd-form").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  },
+  "bd-add"(id) { readBundleForm(); bdDraft.qty[id] = Math.min(99, (bdDraft.qty[id] || 0) + 1); renderBundleForm(); },
+  "bd-rm"(id) { readBundleForm(); if (bdDraft.qty[id]) bdDraft.qty[id]--; renderBundleForm(); },
+  "bd-cancel"() { bdDraft = null; renderBundleForm(); renderBundleAdmin(); },
+  async "bd-save"() {
+    readBundleForm();
+    const d = bdDraft, msg = $("bd-msg");
+    const items = Object.keys(d.qty).filter(id => d.qty[id] > 0).map(id => ({ id, qty: d.qty[id] }));
+    if (!d.name) { msg.textContent = "Give the bundle a name."; return $("bd-name").focus(); }
+    if (!(Number(d.price) > 0)) { msg.textContent = "Set a price for the bundle."; return $("bd-price").focus(); }
+    if (!items.length) { msg.textContent = "Add at least one cookie to the bundle."; return; }
+    msg.textContent = "Saving…";
+    const one = { id: d.id || undefined, name: d.name, desc: d.desc, price: Number(d.price), on: d.id ? d.on !== false : true, items };
+    const sets = d.id ? plainSets().map(b => (b.id === d.id ? one : b)) : plainSets().concat([one]);
+    if (await saveBundles(sets, ownerBundles.byo, d.id ? "Bundle updated." : "Bundle added. Customers see it under Bundles.")) { bdDraft = null; renderBundleForm(); }
+    else if ($("bd-msg")) $("bd-msg").textContent = "";
+  },
+  async "bd-toggle"(id) {
+    const sets = plainSets().map(b => (b.id === id ? Object.assign({}, b, { on: !b.on }) : b));
+    const now = sets.find(b => b.id === id);
+    await saveBundles(sets, ownerBundles.byo, now.on ? now.name + " is on." : now.name + " is turned off.");
+  },
+  async "bd-del"(id) {
+    if (bdDelArmed !== id) { bdDelArmed = id; return renderBundleAdmin(); }
+    bdDelArmed = null;
+    await saveBundles(plainSets().filter(b => b.id !== id), ownerBundles.byo, "Bundle deleted.");
+  },
+  async "byo-on"(v) {
+    if (!byoDraft) byoDraft = JSON.parse(JSON.stringify(ownerBundles.byo));
+    const want = v === "on";
+    if (want && !byoDraft.sizes.length) byoDraft.sizes.push({ count: 6, price: "" });
+    byoDraft.on = want;
+    if (want && byoDraft.sizes.some(z => !(Number(z.price) > 0))) {
+      byoDirty = true; renderByoSizes(); renderBundleAdmin();
+      $("byo-msg").textContent = "Set a price for each size, then tap Save sizes.";
+      const empty = $("byo-sizes").querySelector('[data-key="price"]'); if (empty) empty.focus();
+      return;
+    }
+    await acts["byo-save"]();
+  },
+  "byo-size-add"() {
+    if (!byoDraft) byoDraft = JSON.parse(JSON.stringify(ownerBundles.byo));
+    const last = byoDraft.sizes[byoDraft.sizes.length - 1];
+    byoDraft.sizes.push({ count: last ? Math.min(48, Number(last.count) * 2 || 12) : 6, price: "" });
+    byoDirty = true;
+    renderByoSizes(); renderBundleAdmin();
+    const ins = $("byo-sizes").querySelectorAll('[data-key="price"]'); if (ins.length) ins[ins.length - 1].focus();
+  },
+  "byo-size-del"(k) {
+    byoDraft.sizes.splice(Number(k), 1);
+    if (!byoDraft.sizes.length) byoDraft.on = false;
+    byoDirty = true;
+    renderByoSizes(); renderBundleAdmin();
+  },
+  async "byo-save"() {
+    const byo = { on: byoDraft.on, sizes: byoDraft.sizes.map(z => ({ id: z.id, count: Number(z.count), price: Number(z.price) })) };
+    $("byo-msg").textContent = "Saving…";
+    const ok = await saveBundles(plainSets(), byo, byo.on ? "Build your own is on." : "Build your own is off.");
+    $("byo-msg").textContent = "";
+    if (ok) { byoDirty = false; byoDraft = JSON.parse(JSON.stringify(ownerBundles.byo)); renderByoSizes(); renderBundleAdmin(); }
+  },
   "box-edit"(id) { const b = ownerBoxes.find(x => x.id === id); if (b) openBoxForm(b); },
   "box-cancel"() { $("box-form").classList.add("hidden"); editingBox = null; },
   async "box-toggle"(id) {
