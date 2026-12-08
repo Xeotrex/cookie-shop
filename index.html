@@ -383,6 +383,104 @@ select:disabled{opacity:.5;cursor:default}
 .size-row .field{flex:1;margin:0}
 .size-row .btn{flex-shrink:0;min-height:46px}
 
+/* Your order panel */
+#cart-sheet{width:min(560px,100%);max-width:100%;height:auto;max-height:94%;margin:auto auto 0;padding:0;border-radius:26px 26px 0 0;background:var(--page)}
+@media (min-width:700px){#cart-sheet{margin:auto;border-radius:26px;max-height:90%}}
+@media (prefers-reduced-motion:no-preference){#cart-sheet[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1)}}
+#cart-sheet .sheet-in{padding:10px 16px 0}
+.step{margin:0 0 12px;padding:16px;border-radius:20px;background:var(--paper);box-shadow:0 1px 0 var(--crumb)}
+.step-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.step-head h3{flex:1;margin:0;font-size:1.08rem}
+.step-n{display:inline-grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/1 var(--sans)}
+.step.done .step-n{background:#1b7f3a}
+.step .field:last-child{margin-bottom:0}
+.cart-lines{margin:0;padding:0;list-style:none}
+.cl{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--crumb)}
+.cl:first-child{border-top:0;padding-top:0}
+.cl:last-child{padding-bottom:0}
+.cl-pic{display:grid;place-items:center;width:48px;height:48px;overflow:hidden;border-radius:14px;background:var(--flour);font-size:22px}
+.cl-pic img{width:100%;height:100%;object-fit:cover}
+.cl-main{min-width:0}
+.cl-main strong{display:block;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.cl-main small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.cl .linkbtns{margin-top:3px}
+.cl-price{font-weight:600;white-space:nowrap}
+.cart-empty{padding:10px 0;text-align:center}
+.cart-empty p{margin-bottom:12px;color:var(--muted)}
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:76px;gap:8px;margin:0 -16px;padding:2px 16px 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day-card{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px 9px;border:1.5px solid var(--crumb);border-radius:16px;background:var(--paper);color:var(--ink);font-family:var(--sans);cursor:pointer;scroll-snap-align:start}
+.day-card .dc-dow{font-size:12.5px;font-weight:600;color:var(--muted)}
+.day-card .dc-num{font:400 1.7rem/1.1 var(--serif)}
+.day-card .dc-mon{font-size:12.5px;font-weight:600}
+.day-card .dc-left{margin-top:5px;padding:2px 7px;border-radius:999px;background:var(--flour);font-size:11.5px;font-weight:600;white-space:nowrap}
+.day-card.on{border-color:var(--berry);background:var(--berry);color:#fff}
+.day-card.on .dc-dow{color:#ffd9e4}
+.day-card.on .dc-left{background:rgba(255,255,255,.22);color:#fff}
+.day-card:disabled{opacity:.45;cursor:not-allowed}
+.day-card:disabled .dc-left{background:#fdecea;color:var(--danger)}
+.day-note{margin-top:10px;font-size:14px}
+.promo-box{margin:0 0 12px}
+.promo-toggle{width:100%;padding:14px 16px;border:1.5px dashed var(--crumb);border-radius:16px;background:transparent;color:var(--ink);font:600 14.5px var(--sans);text-align:left;cursor:pointer}
+.promo-toggle span{color:var(--berry)}
+.promo-open{padding:14px 16px;border-radius:18px;background:var(--paper)}
+.promo-row{display:flex;gap:8px}
+.promo-row input{flex:1;min-width:0;text-transform:uppercase}
+.promo-row input::placeholder{text-transform:none}
+.cart-sum{margin:0 0 14px;padding:14px 16px;border-radius:20px;background:var(--paper)}
+.cart-sum:empty{display:none}
+.sum-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14.5px}
+.sum-row span:first-child{color:var(--muted)}
+.sum-row.promo-line span{color:#17692f}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:10px;border-top:1px dashed var(--crumb)}
+.sum-total strong{font:400 1.5rem var(--serif)}
+.sheet-foot{position:sticky;bottom:0;z-index:3;margin:0 -16px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--crumb);background:var(--page)}
+.sheet-foot .msg{margin:0 0 8px}
+.sheet-foot .msg:empty{display:none}
+.bar .btn{min-width:120px}
+
+/* My orders */
+.order.mine{margin:0 0 14px;padding:16px;border:1.5px solid var(--crumb);border-radius:22px;background:var(--paper)}
+.track{display:flex;margin:14px 0 4px;padding:0;list-style:none;counter-reset:t}
+.track li{position:relative;flex:1;padding-top:22px;color:var(--muted);font-size:12.5px;font-weight:600;text-align:center}
+.track li::before{content:"";position:absolute;top:2px;left:50%;z-index:1;width:16px;height:16px;margin-left:-8px;border:2px solid var(--crumb);border-radius:50%;background:var(--paper);box-sizing:border-box}
+.track li::after{content:"";position:absolute;top:9px;right:50%;width:100%;height:2px;background:var(--crumb)}
+.track li:first-child::after{display:none}
+.track li.done{color:var(--ink)}
+.track li.done::before{border-color:#1b7f3a;background:#1b7f3a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.3 2.2 2.2L11.5 5.7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.track li.done::after{background:#1b7f3a}
+.track li.now{color:#a24a00}
+.track li.now::before{border-color:#e0a526;background:#fff6e0}
+.deliver-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--flour);font-size:14.5px}
+.deliver-chip span{color:var(--muted)}
+.mine-items{display:flex;align-items:center;gap:12px;margin-top:12px}
+.mine-items .items{margin:0;flex:1;min-width:0}
+.thumbs{display:flex;flex-shrink:0}
+.thumbs span{display:grid;place-items:center;width:38px;height:38px;margin-left:-10px;overflow:hidden;border:2px solid var(--paper);border-radius:50%;background:var(--flour);font-size:16px}
+.thumbs span:first-child{margin-left:0}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+/* Delivery days (owner) */
+.dl-switch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px;border-radius:16px;background:var(--flour)}
+.dl-switch .seg{flex-shrink:0;margin:0}
+.q{margin-top:22px}
+.q h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px}
+.q .chips{flex-wrap:wrap;margin:0;overflow:visible;padding:0}
+.q .sub{margin-top:8px}
+.dl-cal{margin:10px 0 0;padding:0;list-style:none}
+.dl-cal li{margin:0 0 8px}
+.dl-daybtn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%;padding:11px 14px;border:1.5px solid var(--crumb);border-radius:14px;background:var(--paper);color:var(--ink);font:500 14.5px var(--sans);text-align:left;cursor:pointer}
+.dlc-date{font-weight:600}
+.dlc-booked{grid-column:1;color:var(--muted);font-size:13px}
+.dlc-state{grid-row:1 / span 2;grid-column:2;padding:4px 11px;border-radius:999px;background:#e7f6ec;color:#17692f;font-size:13px;font-weight:700}
+.dl-daybtn.is-off{background:var(--flour);border-style:dashed}
+.dl-daybtn.is-off .dlc-date{color:var(--muted);text-decoration:line-through}
+.dl-daybtn.is-off .dlc-state{background:#efefef;color:#555}
+.dl-daybtn.is-full .dlc-state{background:#fdecea;color:var(--danger)}
+.dl-later{margin-top:6px}
+.dl-later summary{color:var(--berry);font-size:14px;font-weight:600;cursor:pointer}
+.dl-later .inline{margin-top:10px}
+
 /* Simpler owner page */
 #editor{width:min(560px,100%);max-width:100%;max-height:92%;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--paper)}
 @media (prefers-reduced-motion:no-preference){#editor[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1)}}
@@ -506,7 +604,8 @@ details.more[open]{padding-bottom:10px}
 .dl-days .chip{min-width:52px}
 .off-chip{display:inline-flex;align-items:center;gap:6px;margin:8px 6px 0 0;padding:4px 6px 4px 12px;border-radius:999px;background:var(--flour);font-size:14px}
 .off-chip button{width:26px;height:26px;border:0;border-radius:50%;background:var(--paper);cursor:pointer;font:600 15px/1 var(--sans)}
-.pack{margin:20px 0 0;padding:0;border:0}
+.pack{margin:0;padding:0;border:0}
+.pack .pack-opt:first-of-type{margin-top:0}
 .pack legend{margin-bottom:2px;padding:0;font-size:14px;font-weight:600}
 .pack-opt{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border:1.5px solid var(--crumb);border-radius:14px;cursor:pointer}
 .pack-opt.on{border-color:var(--ink)}
@@ -871,18 +970,6 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
       <div id="soon-list" class="scroller" style="margin-top:14px"></div>
     </section>
 
-    <section id="checkout" class="block">
-      <h2>Your order</h2>
-      <div id="cart"></div>
-      <div id="box-choice"></div>
-      <div id="deliver-choice"></div>
-      <div id="promo-box" class="promo-box"></div>
-      <label class="field"><span>Your name</span><input id="name" autocomplete="name" placeholder="First name is fine"></label>
-      <label class="field"><span>Contact <small class="field-note">FB name or mobile number, so the baker can reach you</small></span><input id="contact" autocomplete="tel" placeholder="Optional" maxlength="80"></label>
-      <button id="place" class="btn primary wide">Place order</button>
-      <p id="msg" class="msg" role="status"></p>
-    </section>
-
     </div>
 
     <section id="ctab-mine" class="hidden">
@@ -978,7 +1065,7 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 
       <section id="tab-settings" class="hidden">
         <div class="set-card"><div class="set-top"><div><h3>Announcement</h3><p class="sub" id="ann-summary"></p></div><button class="btn small" data-act="ann-edit">Edit</button></div></div>
-        <div class="set-card"><div class="set-top"><div><h3>Delivery dates</h3><p class="sub" id="dl-summary"></p></div><button class="btn small" data-act="dl-edit" id="dl-edit-btn">Edit</button></div></div>
+        <div class="set-card"><div class="set-top"><div><h3>Delivery days</h3><p class="sub" id="dl-summary"></p></div><button class="btn small" data-act="dl-edit" id="dl-edit-btn">Edit</button></div></div>
         <div class="set-card"><div class="set-top"><div><h3>Promo codes</h3><p class="sub">Codes customers type at checkout for money off.</p></div><button class="btn small" data-act="promo-new">Add code</button></div><div id="promo-list"></div></div>
         <div class="set-card"><div class="set-top"><div><h3>Packaging</h3><p class="sub">Boxes customers can pick for single cookies.</p></div><button class="btn small" data-act="box-new">Add box</button></div><div id="box-list" data-sort-list="boxes"></div></div>
         <div class="set-card"><div class="set-top"><div><h3>How customers pay</h3><p class="sub" id="pay-summary">Loading…</p></div><button class="btn small" data-act="pay-edit">Edit</button></div></div>
@@ -1084,8 +1171,40 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 
 <div id="bar" class="bar" role="region" aria-label="Order summary">
   <span id="bar-text"></span>
-  <button class="btn" data-act="go-checkout">Review order</button>
+  <button class="btn" data-act="go-checkout">View order</button>
 </div>
+
+<dialog id="cart-sheet" class="order-sheet" aria-labelledby="cart-title">
+  <div class="sheet-in">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="cart-title">Your order</h2><button class="icon-btn" data-act="cart-close" aria-label="Close">✕</button></div>
+    <section id="checkout">
+      <div class="step" id="step-cart">
+        <div class="step-head"><span class="step-n">1</span><h3>Your cookies</h3><button class="linkbtn" data-act="cart-close">Add more</button></div>
+        <div id="cart"></div>
+      </div>
+      <div class="step" id="step-day">
+        <div class="step-head"><span class="step-n">2</span><h3>Delivery day</h3></div>
+        <div id="deliver-choice"></div>
+      </div>
+      <div class="step" id="step-box">
+        <div class="step-head"><span class="step-n">3</span><h3>Packaging</h3></div>
+        <div id="box-choice"></div>
+      </div>
+      <div class="step" id="step-you">
+        <div class="step-head"><span class="step-n">4</span><h3>Your details</h3></div>
+        <label class="field"><span>Your name</span><input id="name" autocomplete="name" placeholder="First name is fine"></label>
+        <label class="field"><span>Contact <small class="field-note">FB name or mobile number, so the baker can reach you</small></span><input id="contact" autocomplete="tel" placeholder="Optional" maxlength="80"></label>
+      </div>
+      <div id="promo-box" class="promo-box"></div>
+      <div id="cart-sum" class="cart-sum"></div>
+    </section>
+    <div class="sheet-foot" id="cart-foot">
+      <p id="msg" class="msg" role="status"></p>
+      <button id="place" class="btn primary wide">Place order</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="receipt" aria-label="Receipt">
   <div class="paper" id="receipt-body"></div>
@@ -1472,6 +1591,7 @@ function renderClosed() {
   $("closed-msg").textContent = closedMsg;
   $("closed-msg").classList.toggle("hidden", !closedMsg);
   $("checkout").classList.toggle("hidden", !shopOpen);
+  if (!shopOpen && $("cart-sheet").open) { $("cart-sheet").close(); toast("Orders just closed."); }
 }
 
 function dots(f) {
@@ -1750,51 +1870,86 @@ function cartLines() {
   return menuOrder().filter(f => cart[f.id] > 0).map(f => ({ f, q: cart[f.id], sum: cart[f.id] * Number(f.price) }));
 }
 
-let checkoutInView = false;
+// ---------- Your order panel ----------
+const cartOpen = () => $("cart-sheet").open;
+const thumbFor = id => { const f = flavorById(id), src = photos[id] || (f && f.parent && photos[f.parent]); return src ? `<img src="${esc(src)}" alt="">` : "🍪"; };
+let promoOpen = false;
 function renderCart() {
   const lines = cartLines();
   const sub = lines.reduce((s, l) => s + l.sum, 0), loose = lines.reduce((s, l) => s + l.q, 0);
   const bsub = bcart.reduce((t, x) => t + bundlePrice(x), 0), bcount = bcart.reduce((t, x) => t + bundleCookies(x), 0);
-  const count = loose + bcount;
+  const count = loose + bcount, empty = !lines.length && !bcart.length;
   const pickedBox = boxes.find(b => b.id === boxChoice);
   const bx = pickedBox && loose ? boxCalc(pickedBox, loose) : null;
   const off = promoOffOf(promo, sub + bsub);
   const total = sub + bsub - off + (bx ? bx.total : 0);
+  const stepper = (rmAct, addAct, id, n, canAdd, name) => `<span class="stepper sm">
+      <button data-act="${rmAct}" data-id="${esc(id)}" aria-label="One less ${esc(name)}">−</button><span>${n}</span>
+      <button data-act="${addAct}" data-id="${esc(id)}" ${canAdd ? "" : "disabled"} aria-label="One more ${esc(name)}">+</button></span>`;
   const bline = x => {
     if (x.kind === "set") {
       const st = setById(x.id);
-      return `<li><span>${esc(st.name)} × ${x.qty}<small class="cart-sub">${esc(st.items.map(i => i.qty * x.qty + " " + nameOf(flavorById(i.id))).join(", "))}</small></span><span>${peso(st.price * x.qty)}</span></li>`;
+      return `<li class="cl"><span class="cl-pic">${thumbFor(st.items[0] && st.items[0].id)}</span>
+        <span class="cl-main"><strong>${esc(st.name)}</strong><small>${esc(st.items.map(i => i.qty * x.qty + " " + nameOf(flavorById(i.id))).join(", "))}</small><small>${peso(st.price * x.qty)}</small></span>
+        ${stepper("set-rm", "set-add", x.id, x.qty, setRoom(st) > 0, st.name)}</li>`;
     }
-    const z = sizeById(x.id);
-    return `<li><span>Box of ${z.count}<small class="cart-sub">${esc(picksText(x.picks))}${sizeOff(z) ? ", " + peso(sizeOff(z)) + " off" : ""}</small>
-      <span class="linkbtns"><button class="linkbtn" data-act="byo-edit" data-id="${esc(x.key)}">Change</button><button class="linkbtn danger" data-act="byo-del" data-id="${esc(x.key)}">Remove</button></span></span>
-      <span>${peso(boxPrice(z, x.picks))}</span></li>`;
+    const z = sizeById(x.id), first = Object.keys(x.picks)[0];
+    return `<li class="cl"><span class="cl-pic">${thumbFor(first)}</span>
+      <span class="cl-main"><strong>Box of ${z.count}</strong><small>${esc(picksText(x.picks))}</small>
+        <small>${peso(boxPrice(z, x.picks))}${sizeOff(z) ? ", " + peso(sizeOff(z)) + " off" : ""}</small>
+        <span class="linkbtns"><button class="linkbtn" data-act="byo-edit" data-id="${esc(x.key)}">Change</button><button class="linkbtn danger" data-act="byo-del" data-id="${esc(x.key)}">Remove</button></span></span>
+      <span></span></li>`;
   };
-  paint($("cart"), lines.length || bcart.length
-    ? `<ul class="lines">${bcart.map(bline).join("")}${lines.map(l => `<li><span>${esc(nameOf(l.f))} × ${l.q}</span><span>${peso(l.sum)}</span></li>`).join("")}
-       ${bx ? `<li><span>${esc(pickedBox.name)} × ${bx.qty}<small>${esc(boxRule(pickedBox))}</small></span><span>${peso(bx.total)}</span></li>` : ""}
-       ${off ? `<li class="promo-line"><span>Promo ${esc(promo.code)}</span><span>−${peso(off)}</span></li>` : ""}</ul>
-       <p class="total-row"><span>Total</span><strong>${peso(total)}</strong></p>`
-    : '<p class="empty">Tap Add on a cookie or bundle to put it here.</p>');
-  renderPromoBox(sub + bsub);
-  renderBoxChoice(loose);
-  renderDeliverChoice();
-  $("place").disabled = (!lines.length && !bcart.length) || (delivery.on && !delivery.dates.length);
+  paint($("cart"), empty
+    ? '<div class="cart-empty"><p>Nothing here yet.</p><button class="btn" data-act="cart-close">Browse cookies</button></div>'
+    : `<ul class="cart-lines">${bcart.map(bline).join("")}${lines.map(l => `<li class="cl"><span class="cl-pic">${thumbFor(l.f.id)}</span>
+        <span class="cl-main"><strong>${esc(nameOf(l.f))}</strong><small>${peso(l.f.price)} each, ${peso(l.sum)}</small></span>
+        ${stepper("rm", "add", l.f.id, l.q, l.q < capOf(l.f), nameOf(l.f))}</li>`).join("")}</ul>`);
+  // The other steps only make sense once there's something in the order.
+  ["step-day", "step-box", "step-you"].forEach(id => $(id).classList.toggle("hidden", empty));
+  $("promo-box").classList.toggle("hidden", empty);
+  $("cart-foot").classList.toggle("hidden", empty);
+  if (!empty) {
+    renderPromoBox(sub + bsub);
+    renderBoxChoice(loose);
+    renderDeliverChoice(count);
+    $("step-box").classList.toggle("hidden", !$("box-choice").innerHTML.trim());
+  }
+  paint($("cart-sum"), empty ? "" : `<div class="sum-row"><span>${plural(count, "cookie", "cookies")}</span><span>${peso(sub + bsub)}</span></div>
+    ${bx ? `<div class="sum-row"><span>${esc(pickedBox.name)}${bx.qty > 1 ? " × " + bx.qty : ""}</span><span>${peso(bx.total)}</span></div>` : ""}
+    ${off ? `<div class="sum-row promo-line"><span>Promo ${esc(promo.code)}</span><span>−${peso(off)}</span></div>` : ""}
+    <div class="sum-total"><span>Total</span><strong>${peso(total)}</strong></div>`);
+  // Number the steps that show, and tick the ones that are filled in.
+  let n = 0;
+  document.querySelectorAll("#checkout .step").forEach(st => {
+    if (st.classList.contains("hidden")) return;
+    const num = st.querySelector(".step-n"); num.textContent = ++n;
+  });
+  $("step-day").classList.toggle("done", !!deliverPick);
+  $("place").textContent = empty ? "Place order" : "Place order, " + peso(total);
+  $("place").disabled = empty || (delivery.on && !delivery.dates.length);
   $("bar-text").textContent = plural(count, "cookie", "cookies") + ", " + peso(total);
-  const showBar = !!count && !checkoutInView && !isOwnerView() && ctab === "menu";
+  const showBar = !!count && !cartOpen() && !isOwnerView() && ctab === "menu";
   $("bar").classList.toggle("show", showBar);
   $("bar").setAttribute("aria-hidden", String(!showBar));
 }
-new IntersectionObserver(es => { checkoutInView = es[0].isIntersecting; renderCart(); }).observe($("checkout"));
+function openCart() {
+  const dlg = $("cart-sheet");
+  if (!dlg.open) dlg.showModal();
+  renderCart();
+}
+$("cart-sheet").addEventListener("close", () => renderCart());
+$("cart-sheet").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
 function renderPromoBox(sub) {
   const box = $("promo-box");
   if (box.contains(document.activeElement) && document.activeElement.id === "promo-input") return; // typing
   if (!promo) {
-    paint(box, `<label class="field" style="margin:0"><span>Promo code</span>
-      <span class="promo-row"><input id="promo-input" placeholder="Have a code?" autocomplete="off" autocapitalize="characters" maxlength="20">
-      <button class="btn" type="button" data-act="promo-apply">Apply</button></span></label>
-      ${promoMsg ? `<p class="msg">${esc(promoMsg)}</p>` : ""}`);
+    paint(box, !promoOpen ? '<button class="promo-toggle" type="button" data-act="promo-open">Have a promo code? <span>Add it</span></button>'
+      : `<div class="promo-open"><label class="field" style="margin:0"><span>Promo code</span></label>
+        <div class="promo-row"><input id="promo-input" placeholder="Type your code" autocomplete="off" autocapitalize="characters" maxlength="20" aria-label="Promo code">
+        <button class="btn" type="button" data-act="promo-apply">Apply</button></div>
+        ${promoMsg ? `<p class="msg">${esc(promoMsg)}</p>` : ""}</div>`);
     return;
   }
   const short = sub < (Number(promo.min) || 0);
@@ -1804,17 +1959,31 @@ function renderPromoBox(sub) {
       <button class="linkbtn" type="button" data-act="promo-remove">Remove</button></div>`);
 }
 
-function renderDeliverChoice() {
+// Big tappable day cards: "Fri / 11 / Dec / 12 left". need = cookies that have to fit on the day (0: don't check).
+function dayCards(dates, picked, act, need) {
+  const t = todayYmd();
+  return `<div class="days" role="radiogroup" aria-label="Delivery day">${dates.map(d => {
+    const room = delivery.left ? delivery.left[d] : undefined;
+    const full = room !== undefined && room <= 0, tight = !full && room !== undefined && need > room;
+    const [y, m, dd] = d.split("-").map(Number), dt = new Date(y, m - 1, dd), on = d === picked;
+    const dow = d === t ? "Today" : d === addDaysYmd(t, 1) ? "Tmrw" : dt.toLocaleDateString("en-PH", { weekday: "short" });
+    const tag = full ? "Full" : tight ? room + " left" : room !== undefined && room <= 12 ? room + " left" : "Open";
+    return `<button type="button" role="radio" aria-checked="${on}" class="day-card ${on ? "on" : ""}" data-act="${act}" data-id="${d}" ${(full || tight) && !on ? "disabled" : ""}
+      aria-label="${esc(dayLabel(d))}${full ? ", fully booked" : tight ? ", only " + room + " left" : ""}">
+      <span class="dc-dow">${esc(dow)}</span><span class="dc-num">${dd}</span><span class="dc-mon">${dt.toLocaleDateString("en-PH", { month: "short" })}</span><span class="dc-left">${tag}</span></button>`;
+  }).join("")}</div>`;
+}
+function renderDeliverChoice(need) {
   const wrap = $("deliver-choice");
+  $("step-day").classList.toggle("hidden", !delivery.on || $("step-cart").querySelector(".cart-empty") !== null);
   if (!delivery.on) { paint(wrap, ""); return; }
-  if (!delivery.dates.length) { paint(wrap, '<p class="note" style="margin-top:18px">No delivery dates are open right now. Check back soon.</p>'); return; }
-  paint(wrap, `<label class="field" style="margin-top:20px"><span>Delivery date</span><select id="deliver-on">
-      <option value="" ${!deliverPick ? "selected" : ""}>Pick a date</option>
-      ${delivery.dates.map(d => {
-        const room = delivery.left ? delivery.left[d] : undefined, full = room !== undefined && room <= 0;
-        return `<option value="${d}" ${d === deliverPick ? "selected" : ""} ${full ? "disabled" : ""}>${esc(dayLabel(d))}${full ? ", fully booked" : room !== undefined && room <= 15 ? ", room for " + room + " more" : ""}</option>`;
-      }).join("")}
-    </select></label>`);
+  if (!delivery.dates.length) { paint(wrap, '<p class="sub">No delivery days are open right now. Check back soon.</p>'); return; }
+  const room = deliverPick && delivery.left ? delivery.left[deliverPick] : undefined;
+  const tight = room !== undefined && (need || 0) > room;
+  paint(wrap, dayCards(delivery.dates, deliverPick, "pick-day", need || 0) +
+    `<p class="day-note ${tight ? "msg" : ""}">${!deliverPick ? "Tap the day you want your cookies."
+      : tight ? `Only ${room} more cookies fit on ${esc(dayLabel(deliverPick))}. Pick another day or take some out.`
+      : `Your cookies come on <strong>${esc(dayLabel(deliverPick))}</strong>.`}</p>`);
 }
 
 function renderBoxChoice(count) {
@@ -1824,7 +1993,7 @@ function renderBoxChoice(count) {
       <input type="radio" name="box" value="${esc(value)}" ${boxChoice === value ? "checked" : ""}>
       <span class="pack-text"><strong>${esc(name)}</strong><small>${small}</small></span>${price}</label>`;
   const hadFocus = wrap.contains(document.activeElement);
-  paint(wrap, `<fieldset class="pack"><legend>Packaging${bcart.length ? '<small class="cart-sub">For your single cookies. Bundles come in their own box.</small>' : ""}</legend>
+  paint(wrap, `<fieldset class="pack"><legend class="vh">Packaging</legend>${bcart.length ? '<p class="sub" style="margin:0 0 4px">For your single cookies. Bundles come in their own box.</p>' : ""}
       ${opt("", "No box", "Free", "")}
       ${boxes.map(b => {
         const c = count ? boxCalc(b, count) : null;
@@ -1844,12 +2013,25 @@ function orderSummary(o) {
 }
 const bundleContents = x => x.contents.map(c => c.qty * x.qty + " " + c.flavor).join(", ");
 
+// Received → Paid → Delivered, from what the order really says.
+function tracker(o) {
+  const st = o.status || "pending";
+  return `<ol class="track" aria-label="Order progress">
+    <li class="done">Ordered</li>
+    <li class="${o.paid ? "done" : o.proof ? "now" : ""}">${o.paid ? "Paid" : o.proof ? "Checking pay" : "Paid"}</li>
+    <li class="${st === "completed" ? "done" : st === "delayed" ? "now" : ""}">${st === "delayed" ? "Running late" : o.deliverOn ? "Delivered" : "Done"}</li></ol>`;
+}
+function thumbsFor(o) {
+  const ids = [...new Set(parseItems(o.items).map(i => String(i.id)))].slice(0, 3);
+  return `<span class="thumbs" aria-hidden="true">${ids.map(id => `<span>${thumbFor(id)}</span>`).join("")}</span>`;
+}
 function mineCard(o) {
   const st = o.status || "pending", items = parseItems(o.items), id = esc(o.id);
-  return `<article class="order">
-    <div class="order-top"><div><h3>Order ${shortId(o.id)}</h3><p class="sub">${when(o.createdAt)}</p></div>${badge(st)}</div>
-    ${o.deliverOn && st !== "cancelled" ? `<p class="deliver">Delivery: <strong>${esc(dayLabel(o.deliverOn))}</strong></p>` : ""}
-    <p class="items">${orderSummary(o)}</p>
+  return `<article class="order mine">
+    <div class="order-top"><div><h3>Order ${shortId(o.id)}</h3><p class="sub">Placed ${when(o.createdAt)}</p></div>${badge(st)}</div>
+    ${st !== "cancelled" ? tracker(o) : ""}
+    ${o.deliverOn && st !== "cancelled" ? `<div class="deliver-chip"><span>Delivery day</span><strong>${esc(dayLabel(o.deliverOn))}</strong></div>` : ""}
+    <div class="mine-items">${thumbsFor(o)}<p class="items">${orderSummary(o)}</p></div>
     <p class="total-row"><span>Total${st === "cancelled" ? "" : payTag(o)}</span><strong>${peso(o.total)}</strong></p>
     ${o.note ? `<p class="note"><strong>From the baker:</strong> ${esc(o.note)}</p>` : ""}
     ${st === "cancelled" || o.paid ? ""
@@ -1914,12 +2096,9 @@ function editCard(o) {
       ${keepOpt ? `<option value="keep" ${editBox === "keep" ? "selected" : ""}>${esc(o.box.name)} (your current box)</option>` : ""}
       ${boxes.map(b => `<option value="${esc(b.id)}" ${editBox === b.id ? "selected" : ""}>${esc(b.name)}, ${esc(boxRule(b))}</option>`).join("")}
     </select></label>` : "";
-  const datePicker = delivery.on ? `<label class="field"><span>Delivery date</span><select data-edit-deliver="${esc(o.id)}">
-      ${o.deliverOn && !delivery.dates.includes(o.deliverOn) ? `<option value="${o.deliverOn}" ${editDeliver === o.deliverOn ? "selected" : ""}>${esc(dayLabel(o.deliverOn))} (your current date)</option>` : ""}
-      ${!o.deliverOn ? `<option value="" ${!editDeliver ? "selected" : ""}>Pick a date</option>` : ""}
-      ${delivery.dates.map(d => `<option value="${d}" ${d === editDeliver ? "selected" : ""}>${esc(dayLabel(d))}</option>`).join("")}
-    </select></label>` : "";
-  return `<article class="order">
+  const editDates = o.deliverOn && !delivery.dates.includes(o.deliverOn) ? [o.deliverOn, ...delivery.dates] : delivery.dates;
+  const datePicker = delivery.on ? `<div class="field"><span>Delivery day</span>${dayCards(editDates, editDeliver, "edit-day", 0)}</div>` : "";
+  return `<article class="order mine">
     <h3>Edit order ${shortId(o.id)}</h3>
     ${brows ? `<p class="sub" style="margin-top:10px">Bundles</p><ul class="lines" style="margin-top:4px">${brows}</ul><p class="sub" style="margin-top:10px">Single cookies</p>` : ""}
     <ul class="lines" style="margin-top:8px">${rows}</ul>
@@ -1962,16 +2141,16 @@ $("contact").value = localStorage.getItem("myContact") || "";
 
 $("place").onclick = async () => {
   const name = $("name").value.trim();
-  if (!name) { $("msg").textContent = "Enter your name so the baker knows whose order it is."; $("name").focus(); return; }
+  if (!name) { $("msg").textContent = "Add your name so the baker knows whose order it is."; $("name").focus(); return; }
   const items = cartLines().map(l => ({ id: l.f.id, qty: l.q }));
   const bl = bcart.map(x => x.kind === "set" ? { id: x.id, qty: x.qty }
     : { id: x.id, picks: Object.keys(x.picks).filter(k => x.picks[k] > 0).map(k => ({ id: k, qty: x.picks[k] })) });
   if (!items.length && !bl.length) { $("msg").textContent = "Add at least one cookie."; return; }
-  if (delivery.on && !deliverPick) { $("msg").textContent = "Pick a delivery date."; if ($("deliver-on")) $("deliver-on").focus(); return; }
+  if (delivery.on && !deliverPick) { $("msg").textContent = "Pick a delivery day."; $("step-day").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
   const cookieCount = cartLines().reduce((t, l) => t + l.q, 0) + bcart.reduce((t, x) => t + bundleCookies(x), 0);
   const room = delivery.on && delivery.left ? delivery.left[deliverPick] : undefined;
   if (room !== undefined && cookieCount > room) {
-    $("msg").textContent = `Only ${room} more cookies fit on ${dayLabel(deliverPick)}. Pick another date or order fewer.`; return;
+    $("msg").textContent = `Only ${room} more cookies fit on ${dayLabel(deliverPick)}. Pick another day or order fewer.`; return;
   }
   const subNow = cartLines().reduce((t, l) => t + l.sum, 0) + bcart.reduce((t, x) => t + bundlePrice(x), 0);
   if (promo && subNow < (Number(promo.min) || 0)) { $("msg").textContent = `Spend at least ${peso(promo.min)} to use ${promo.code}, or remove the code.`; return; }
@@ -1990,6 +2169,7 @@ $("place").onclick = async () => {
     promo = null; promoMsg = "";
     const refresh = loadShop().catch(() => {});
     await conf.ok(shortId(d.id), refresh);
+    if (cartOpen()) $("cart-sheet").close();
     ordersView = "now";
     showCTab("mine");
     openAfterPlace = d.id;
@@ -2176,7 +2356,7 @@ function applyOwner(d, bv) {
   renderOwner();
 }
 
-const noteOpen = {};
+const noteOpen = {}, dayChangeOpen = {};
 document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches(".note-d")) noteOpen[e.target.dataset.id] = e.target.open; }, true);
 function ownerOrderCard(o) {
   const st = o.status || "pending", id = esc(o.id);
@@ -2186,7 +2366,8 @@ function ownerOrderCard(o) {
     <div class="order-top"><div><h3>${esc(o.name)}</h3><p class="sub">${when(o.createdAt)}, order ${shortId(o.id)}</p>
       ${o.contact ? `<p class="contact-line">${/^[+\d][\d\s-]{6,}$/.test(o.contact) ? `<a href="tel:${esc(o.contact.replace(/[\s-]/g, ""))}">${esc(o.contact)}</a>` : esc(o.contact)}</p>` : ""}</div>${badge(st)}</div>
     ${o.deliverOn || ownerDelivery.on ? `<div class="deliver-row"><span>Delivery <strong>${o.deliverOn ? esc(dayLabel(o.deliverOn)) : "not picked"}</strong></span>
-      <input type="date" data-deliver="${id}" value="${esc(o.deliverOn || "")}" aria-label="Change delivery date for ${esc(o.name)}"></div>` : ""}
+      ${dayChangeOpen[o.id] ? `<input type="date" data-deliver="${id}" value="${esc(o.deliverOn || "")}" aria-label="New delivery day for ${esc(o.name)}">`
+        : `<button class="linkbtn" data-act="deliver-change" data-id="${id}">Change</button>`}</div>` : ""}
     <ul class="lines" style="margin-top:8px">${orderBundles(o).map(x =>
       `<li><span>${esc(x.name)} × ${x.qty}<small>${esc(bundleContents(x))}</small></span><span>${peso(x.qty * x.price)}</span></li>`).join("")}${looseItems(o).map(i =>
       `<li><span>${esc(i.flavor)} × ${i.qty}</span><span>${i.price !== undefined ? peso(i.qty * i.price) : ""}</span></li>`).join("")}
@@ -2683,41 +2864,84 @@ function inHistRange(o) {
 }
 
 // Delivery settings: a one-line summary, or the editor while you change them.
+const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+const DAY_PLURAL = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
+function daysPhrase(days) {
+  const s = DAY_ORDER.filter(i => days.includes(i));
+  if (s.length === 7) return "Every day";
+  if (s.length === 5 && [1, 2, 3, 4, 5].every(x => s.includes(x))) return "Weekdays";
+  if (s.length === 2 && s.includes(0) && s.includes(6)) return "Weekends";
+  const n = s.map(i => DAY_PLURAL[i]);
+  return !n.length ? "No days picked" : n.length === 1 ? n[0] : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
+}
+const aheadPhrase = n => n === 30 ? "1 month" : n % 7 === 0 ? plural(n / 7, "week", "weeks") : plural(n, "day", "days");
+// "Mondays and Fridays. Customers order at least 1 day before, up to 2 weeks ahead. Up to 30 cookies a day. Next open day: Fri, Dec 11."
 function deliverySummary(d) {
-  if (!d.on) return "Off. Customers don't pick a date.";
-  const days = d.days.length === 7 ? "Every day" : d.days.map(i => DAY_NAMES[i]).join(", ");
-  const notice = d.notice === 0 ? "same-day OK" : plural(d.notice, "day", "days") + " notice";
-  const next = d.dates && d.dates.length ? " Next: " + dayLabel(d.dates[0]) + "." : " No dates open right now.";
-  return days + ", " + notice + ", up to " + plural(d.ahead, "day", "days") + " ahead." + (d.limit ? " Up to " + d.limit + " cookies a day." : "") + (d.off.length ? " " + plural(d.off.length, "day off", "days off") + "." : "") + next;
+  if (!d.on) return "Off. Customers don't choose a delivery day.";
+  const notice = d.notice === 0 ? "Same-day orders are OK" : `Customers order at least ${plural(d.notice, "day", "days")} before`;
+  const next = d.dates && d.dates.length ? " Next open day: " + dayLabel(d.dates[0]) + "." : " No days are open right now.";
+  return `${daysPhrase(d.days)}. ${notice}, up to ${aheadPhrase(d.ahead)} ahead.` + (d.limit ? ` Up to ${d.limit} cookies a day.` : "") + next;
 }
 function renderDeliveryBox() {
   $("dl-summary").textContent = deliverySummary(ownerDelivery);
   $("dl-edit-btn").textContent = ownerDelivery.on ? "Edit" : "Set up";
 }
+// Every delivery day in the booking window, open or closed, for the editor's preview.
+function upcomingDays(d) {
+  const out = [], t = todayYmd();
+  for (let i = d.notice; i <= d.ahead; i++) {
+    const ymd = addDaysYmd(t, i), [y, m, dd] = ymd.split("-").map(Number);
+    if (d.days.includes(new Date(y, m - 1, dd).getDay())) out.push(ymd);
+  }
+  return out;
+}
 function readDlDraft() {
   if (!dlDraft) return;
-  dlDraft.on = $("dl-on").checked;
-  dlDraft.notice = Number($("dl-notice").value) || 0;
-  dlDraft.ahead = Number($("dl-ahead").value) || 1;
-  dlDraft.limit = Number($("dl-limit").value) || 0;
+  const other = $("dl-limit-other");
+  if (other) dlDraft.limit = Math.max(0, Math.floor(Number(other.value) || 0));
 }
 function renderDlEditor() {
   const d = dlDraft;
-  paint($("dl-form"), `<label class="check"><input type="checkbox" id="dl-on" ${d.on ? "checked" : ""}> Customers pick a delivery date</label>
-    <div class="field"><span>Days you deliver</span><div class="dl-days">
-      ${DAY_NAMES.map((n, i) => `<button type="button" class="chip ${d.days.includes(i) ? "on" : ""}" data-act="dl-day" data-id="${i}" aria-pressed="${d.days.includes(i)}">${n}</button>`).join("")}
-    </div></div>
-    <div class="two">
-      <label class="field"><span>Notice (days)</span><input type="number" id="dl-notice" min="0" inputmode="numeric" value="${d.notice}"></label>
-      <label class="field"><span>Book ahead (days)</span><input type="number" id="dl-ahead" min="1" inputmode="numeric" value="${d.ahead}"></label>
-    </div>
-    <p class="sub">Notice 0 allows same-day delivery. Book ahead is how many days into the future customers can pick.</p>
-    <label class="field"><span>Most cookies per day</span><input type="number" id="dl-limit" min="0" inputmode="numeric" placeholder="No limit" value="${d.limit || ""}"></label>
-    <p class="sub">When a day has this many cookies booked, customers can't pick it anymore. Bundle cookies count too.</p>
-    <div class="field"><span>Days off</span>
-      <div class="inline"><input type="date" id="dl-off-input" aria-label="Add a day off"><button type="button" class="btn" data-act="dl-off-add">Add</button></div>
-      <div>${d.off.map(x => `<span class="off-chip">${esc(dayLabel(x))}<button type="button" data-act="dl-off-rm" data-id="${x}" aria-label="Remove ${esc(dayLabel(x))}">×</button></span>`).join("")}</div>
-    </div>
+  const chip = (act, v, label, on) => `<button type="button" class="chip ${on ? "on" : ""}" data-act="${act}" data-id="${v}" aria-pressed="${on}">${label}</button>`;
+  const notices = [[0, "Same day"], [1, "1 day"], [2, "2 days"], [3, "3 days"]];
+  if (!notices.some(x => x[0] === d.notice)) notices.push([d.notice, plural(d.notice, "day", "days")]);
+  const aheads = [[7, "1 week"], [14, "2 weeks"], [21, "3 weeks"], [30, "1 month"]];
+  if (!aheads.some(x => x[0] === d.ahead)) aheads.push([d.ahead, aheadPhrase(d.ahead)]);
+  const limits = [[0, "No limit"], [24, "24"], [36, "36"], [48, "48"], [60, "60"]];
+  if (!d.limitOther && !limits.some(x => x[0] === d.limit)) { limits.push([d.limit, String(d.limit)]); limits.sort((a, b) => a[0] - b[0]); }
+  const other = !!d.limitOther;
+  const days = upcomingDays(d), t = todayYmd(), later = d.off.filter(x => !days.includes(x) && x >= t);
+  const firstOpen = days.find(x => !d.off.includes(x));
+  paint($("dl-form"), `<div class="dl-switch"><div><strong>Customers choose a delivery day</strong>
+      <p class="sub">${d.on ? "When they order, they pick one of your open days below." : "Orders won't have a delivery day. Turn this on to let customers choose when they get their cookies."}</p></div>
+      <div class="seg" role="group" aria-label="Customers choose a delivery day">
+        <button type="button" data-act="dl-on" data-id="on" class="${d.on ? "on" : ""}" aria-pressed="${d.on}">On</button>
+        <button type="button" data-act="dl-on" data-id="off" class="${d.on ? "" : "on"}" aria-pressed="${!d.on}">Off</button></div></div>
+    ${d.on ? `
+    <div class="q"><h4><span class="step-n">1</span>Which days do you deliver?</h4>
+      <div class="chips">${DAY_ORDER.map(i => chip("dl-day", i, DAY_NAMES[i], d.days.includes(i))).join("")}</div></div>
+    <div class="q"><h4><span class="step-n">2</span>How much notice do you need?</h4>
+      <div class="chips">${notices.map(([v, l]) => chip("dl-notice", v, l, d.notice === v)).join("")}</div>
+      <p class="sub">${firstOpen ? `If someone orders today, the soonest they can get cookies is <strong>${esc(dayLabel(firstOpen).replace(/^(Today|Tomorrow), /, ""))}</strong>.` : "Pick your delivery days to see the soonest day."}</p></div>
+    <div class="q"><h4><span class="step-n">3</span>How far ahead can they order?</h4>
+      <div class="chips">${aheads.map(([v, l]) => chip("dl-ahead", v, l, d.ahead === v)).join("")}</div></div>
+    <div class="q"><h4><span class="step-n">4</span>Most cookies you'll bake in a day</h4>
+      <div class="chips">${limits.map(([v, l]) => chip("dl-limit", v, l, !other && d.limit === v)).join("")}${chip("dl-limit", "other", "Other", other)}</div>
+      ${other ? `<label class="field" style="margin-top:10px"><span>Cookies per day</span><input type="number" id="dl-limit-other" min="1" inputmode="numeric" placeholder="40" value="${d.limit || ""}"></label>` : ""}
+      <p class="sub">${d.limit ? `Once a day has ${d.limit} cookies booked, customers see it as full.` : "Customers can book as many cookies as they want on any day."}</p></div>
+    <div class="q"><h4>Your next delivery days</h4>
+      <p class="sub" style="margin:0 0 4px">This is what customers can pick. Tap a day to close it, like for a holiday. Tap it again to open it.</p>
+      <ul class="dl-cal">${days.map(x => {
+        const closed = d.off.includes(x), n = ownerBooked[x] || 0, full = !closed && d.limit && n >= d.limit;
+        return `<li><button type="button" class="dl-daybtn ${closed ? "is-off" : full ? "is-full" : ""}" data-act="dl-toggle" data-id="${x}" aria-pressed="${!closed}">
+          <span class="dlc-date">${esc(dayLabel(x))}</span>
+          <span class="dlc-booked">${n ? (d.limit ? n + " of " + d.limit + " cookies booked" : plural(n, "cookie", "cookies") + " booked") : "No orders yet"}</span>
+          <span class="dlc-state">${closed ? "Closed" : full ? "Full" : "Open"}</span></button></li>`;
+      }).join("") || '<li class="sub">Pick at least one delivery day above.</li>'}</ul>
+      ${later.length ? `<p class="sub">Also closed later: ${later.map(x => `<span class="off-chip">${esc(dayLabel(x))}<button type="button" data-act="dl-off-rm" data-id="${x}" aria-label="Open ${esc(dayLabel(x))} again">×</button></span>`).join("")}</p>` : ""}
+      <details class="dl-later"><summary>Close a day further ahead</summary>
+        <div class="inline"><input type="date" id="dl-off-input" aria-label="Day to close"><button type="button" class="btn" data-act="dl-off-add">Close it</button></div></details>
+    </div>` : ""}
     <div class="actions sheet-actions"><button class="btn primary grow" data-act="dl-save">Save</button><button class="btn" data-act="dl-cancel">Cancel</button></div>`);
 }
 
@@ -3194,10 +3418,9 @@ $("token").addEventListener("keydown", e => { if (e.key === "Enter") $("unlock")
 document.addEventListener("change", e => {
   if (e.target.id === "f-photo") { setPickedPhoto(e.target.files[0] || null); return; }
   if (e.target.id === "bake-date") { if (e.target.value) { bakeDay = e.target.value; bakeResetArmed = false; renderBake(); } return; }
-  if (e.target.dataset && e.target.dataset.deliver) { changeDeliverOn(e.target.dataset.deliver, e.target.value); return; }
+  if (e.target.dataset && e.target.dataset.deliver) { delete dayChangeOpen[e.target.dataset.deliver]; changeDeliverOn(e.target.dataset.deliver, e.target.value); return; }
   if (e.target.id === "f-parent") { renderFormCats(); renderPhotoBox(); return; }
   if (e.target.name === "box") { boxChoice = e.target.value; renderCart(); return; }
-  if (e.target.id === "deliver-on") { deliverPick = e.target.value; $("msg").textContent = ""; renderDeliverChoice(); return; }
   if (e.target.dataset && e.target.dataset.editDeliver) { editDeliver = e.target.value; renderMine(); return; }
   if (e.target.dataset && e.target.dataset.editBox) { editBox = e.target.value; renderMine(); return; }
   const top = e.target.dataset && e.target.dataset.variantFor;
@@ -3608,10 +3831,11 @@ const acts = {
     if (!undo) toast("Thanks! The baker can see you want this.");
   },
   rm(id) { cart[id] = Math.max((cart[id] || 0) - 1, 0); renderMenu(); renderCart(); popCount(id); },
-  "go-checkout"() {
-    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    $("checkout").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-  },
+  "go-checkout"() { openCart(); },
+  "cart-close"() { if (cartOpen()) $("cart-sheet").close(); },
+  "pick-day"(d) { deliverPick = d; $("msg").textContent = ""; renderCart(); },
+  "promo-open"() { promoOpen = true; promoMsg = ""; $("promo-box")._html = null; renderCart(); const i = $("promo-input"); if (i) i.focus(); },
+  "edit-day"(d) { editDeliver = d; renderMine(); },
 
   "receipt-mine"(id) { const o = mine.find(x => x.id === id); if (o) showReceipt(o, false); },
   "send-proof"(id) {
@@ -4147,12 +4371,26 @@ const acts = {
     dlDraft = { on: true, days: ownerDelivery.days.slice(), notice: ownerDelivery.notice, ahead: ownerDelivery.ahead, off: ownerDelivery.off.slice(), limit: ownerDelivery.limit || 0 };
     $("dl-form")._html = null;
     renderDlEditor();
-    openEditor("Delivery dates", $("dl-form"), () => { dlDraft = null; });
+    openEditor("Delivery days", $("dl-form"), () => { dlDraft = null; });
   },
   "dl-day"(i) {
     readDlDraft();
     const n = Number(i);
     dlDraft.days = dlDraft.days.includes(n) ? dlDraft.days.filter(x => x !== n) : [...dlDraft.days, n].sort();
+    renderDlEditor();
+  },
+  "deliver-change"(id) { dayChangeOpen[id] = true; $("orders")._html = null; renderOwner(); const i = document.querySelector(`[data-deliver="${CSS.escape(id)}"]`); if (i) { i.focus(); try { i.showPicker(); } catch (_) {} } },
+  "dl-on"(v) { readDlDraft(); dlDraft.on = v === "on"; renderDlEditor(); },
+  "dl-notice"(v) { readDlDraft(); dlDraft.notice = Number(v); renderDlEditor(); },
+  "dl-ahead"(v) { readDlDraft(); dlDraft.ahead = Number(v); renderDlEditor(); },
+  "dl-limit"(v) {
+    readDlDraft();
+    if (v === "other") { dlDraft.limitOther = true; renderDlEditor(); const i = $("dl-limit-other"); if (i) i.focus(); return; }
+    dlDraft.limitOther = false; dlDraft.limit = Number(v); renderDlEditor();
+  },
+  "dl-toggle"(x) {
+    readDlDraft();
+    dlDraft.off = dlDraft.off.includes(x) ? dlDraft.off.filter(y => y !== x) : [...dlDraft.off, x].sort();
     renderDlEditor();
   },
   "dl-off-add"() {
@@ -4161,17 +4399,20 @@ const acts = {
     if (!v) return toast("Pick a date first.");
     if (!dlDraft.off.includes(v)) dlDraft.off = [...dlDraft.off, v].sort();
     renderDlEditor();
+    toast(dayLabel(v) + " is closed.");
   },
   "dl-off-rm"(v) { readDlDraft(); dlDraft.off = dlDraft.off.filter(x => x !== v); renderDlEditor(); },
   "dl-cancel"() { closeEditor(); },
   async "dl-save"() {
     readDlDraft();
-    const d = await api({ action: "setDelivery", ...dlDraft });
+    if (dlDraft.on && !dlDraft.days.length) return toast("Pick at least one delivery day, or turn it off.");
+    const { limitOther, ...send } = dlDraft;
+    const d = await api({ action: "setDelivery", ...send });
     if (d.error) return toast(d.error === "Unknown action" ? "Update the Apps Script first." : d.error, 3500);
     ownerDelivery = Object.assign({}, d.delivery, { dates: d.dates || [] });
     closeEditor();
     renderOwner();
-    toast(ownerDelivery.on ? "Delivery dates saved. Customers pick one at checkout." : "Delivery dates turned off.", 3500);
+    toast(ownerDelivery.on ? "Saved. Customers pick one of your open days when they order." : "Delivery days are off.", 3500);
   },
   "cat-new"() { catDraft = { id: "", name: "", flavors: [] }; renderCatForm(); openEditor("New category", $("cat-form"), () => { catDraft = null; renderCatForm(); }); },
   "cat-edit"(id) {
