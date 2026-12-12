@@ -466,6 +466,7 @@ select:disabled{opacity:.5;cursor:default}
 .q{margin-top:22px}
 .q h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px}
 .q .chips{flex-wrap:wrap;margin:0;overflow:visible;padding:0}
+.chips.wrap{flex-wrap:wrap;margin:8px 0 6px;overflow:visible;padding:0}
 .q .sub{margin-top:8px}
 .dl-cal{margin:10px 0 0;padding:0;list-style:none}
 .dl-cal li{margin:0 0 8px}
@@ -1272,7 +1273,7 @@ input::placeholder,textarea::placeholder{color:#8b6c5b}
 
 <script>
 // Paste your Apps Script Web app URL here.
-const API = "https://script.google.com/macros/s/AKfycbzmtlSen-HxpNhQ2q32LClRlEiBTJOK_KLySKFjpi1-KdBzX3ETNkC3q3clyQ1TBsulQQ/exec";
+const API = "https://script.google.com/macros/s/AKfycbxRm1HmvZC5Idwp9cmbKaGVDXOEQScwakThHYodiH2Kf5YgtDgxmGxi1y0Vceyj5Y8EPw/exec";
 // Your shop name, shown at the top and on receipts.
 const SHOP_NAME = "Cookie Pre-Order";
 
@@ -1955,7 +1956,7 @@ function renderPromoBox(sub) {
   const short = sub < (Number(promo.min) || 0);
   paint(box, `<div class="promo-on ${short ? "warn" : ""}"><span>${esc(promo.code)} ${short ? "added" : "applied"}
       <small>${short ? "Add " + peso(promo.min - sub) + " more to get " + esc(promo.kind === "pct" ? promo.amount + "% off" : peso(promo.amount) + " off") + "."
-        : esc(promoLabel(promo)) + (promoOffOf(promo, sub) ? ". You save " + peso(promoOffOf(promo, sub)) + "." : "")}</small></span>
+        : esc(promoLabel(promo)) + (promoOffOf(promo, sub) ? ". You save " + peso(promoOffOf(promo, sub)) + "." : "")}${promo.each ? " " + (promo.each === 1 ? "One" : promo.each) + " per customer." : ""}</small></span>
       <button class="linkbtn" type="button" data-act="promo-remove">Remove</button></div>`);
 }
 
@@ -2155,11 +2156,14 @@ $("place").onclick = async () => {
   const subNow = cartLines().reduce((t, l) => t + l.sum, 0) + bcart.reduce((t, x) => t + bundlePrice(x), 0);
   if (promo && subNow < (Number(promo.min) || 0)) { $("msg").textContent = `Spend at least ${peso(promo.min)} to use ${promo.code}, or remove the code.`; return; }
   const contact = $("contact").value.trim();
+  if (promo && promo.each && !contact) {
+    $("msg").textContent = `Add your contact to use ${promo.code}. It's limited per customer.`; $("contact").focus(); return;
+  }
   $("msg").textContent = "";
   $("place").disabled = true;
   const conf = startConfirm();
   try {
-    const d = await api({ action: "order", name, contact, items, bundles: bl, box: boxChoice, deliverOn: deliverPick, promo: promo ? promo.code : "" });
+    const d = await api({ action: "order", name, contact, items, bundles: bl, box: boxChoice, deliverOn: deliverPick, promo: promo ? promo.code : "", mine: myIds() });
     if (d.error) { await conf.fail(d.error); return; }
     try { localStorage.setItem("myName", name); localStorage.setItem("myContact", contact); } catch (_) {}
     setMyIds([...myIds(), d.id]);
@@ -2768,7 +2772,8 @@ function renderSettings() {
     <button data-act="best-on" data-id="off" class="${ownerExtras.best ? "" : "on"}" aria-pressed="${!ownerExtras.best}">Off</button>`);
   renderPromoList();
 }
-const promoTerms = p => (p.kind === "pct" ? p.amount + "% off" : peso(p.amount) + " off") + (p.min ? ", orders " + peso(p.min) + "+" : "");
+const eachText = n => n === 1 ? "once per customer" : n === 2 ? "twice per customer" : n + " times per customer";
+const promoTerms = p => (p.kind === "pct" ? p.amount + "% off" : peso(p.amount) + " off") + (p.min ? ", orders " + peso(p.min) + "+" : "") + (p.each ? ", " + eachText(p.each) : "");
 function renderPromoList() {
   const t = todayYmd();
   paint($("promo-list"), ownerPromos.map(p => {
@@ -2791,8 +2796,13 @@ function renderPromoForm() {
       <label class="field"><span>${d.kind === "pct" ? "Percent off" : "Pesos off"}</span><input id="pr-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="${d.kind === "pct" ? "10" : "50"}" value="${esc(d.amount)}"></label>
       <label class="field"><span>Smallest order (₱)</span><input id="pr-min" type="number" inputmode="decimal" min="0" step="any" placeholder="Any" value="${esc(d.min || "")}"></label>
     </div>
+    <div class="field"><span>How many times can each customer use it?</span>
+      <div class="chips wrap" role="group" aria-label="Uses per customer">${[[0, "No limit"], [1, "Once"], [2, "Twice"], [3, "3 times"]].concat(
+        [0, 1, 2, 3].includes(Number(d.each) || 0) ? [] : [[Number(d.each), d.each + " times"]]).map(([v, l]) =>
+        `<button type="button" class="chip ${(Number(d.each) || 0) === v ? "on" : ""}" data-act="pr-each" data-id="${v}" aria-pressed="${(Number(d.each) || 0) === v}">${l}</button>`).join("")}</div>
+      <small class="field-note">${Number(d.each) ? "Checked by their phone and their contact (FB name or number). Customers have to add a contact to use it." : "The same person can use it on every order."}</small></div>
     <div class="two">
-      <label class="field"><span>How many uses</span><input id="pr-uses" type="number" inputmode="numeric" min="0" placeholder="No limit" value="${esc(d.uses || "")}"></label>
+      <label class="field"><span>Total uses, everyone</span><input id="pr-uses" type="number" inputmode="numeric" min="0" placeholder="No limit" value="${esc(d.uses || "")}"></label>
       <label class="field"><span>Last day</span><input id="pr-ends" type="date" value="${esc(d.ends || "")}"></label>
     </div>
     <label class="check"><input type="checkbox" id="pr-on" ${d.on !== false ? "checked" : ""}> Customers can use it</label>
@@ -2811,7 +2821,7 @@ function readPromoForm() {
   promoDraft.on = $("pr-on").checked;
 }
 async function savePromos(list, okMsg) {
-  const d = await api({ action: "setPromos", promos: list.map(p => ({ code: p.code, kind: p.kind, amount: p.amount, min: p.min, uses: p.uses, ends: p.ends, on: p.on })) });
+  const d = await api({ action: "setPromos", promos: list.map(p => ({ code: p.code, kind: p.kind, amount: p.amount, min: p.min, uses: p.uses, each: p.each || 0, ends: p.ends, on: p.on })) });
   if (d.error) { if ($("pr-msg")) $("pr-msg").textContent = d.error === "Unknown action" ? "Update the Apps Script first." : d.error; else toast(d.error); return false; }
   ownerPromos = d.promos;
   renderPromoList();
@@ -3925,7 +3935,7 @@ const acts = {
   async "promo-apply"() {
     const code = ($("promo-input").value || "").trim();
     if (!code) { promoMsg = "Type a code first."; return renderCart(); }
-    const d = await api({ action: "checkPromo", code });
+    const d = await api({ action: "checkPromo", code, contact: $("contact").value.trim(), mine: myIds() });
     if (d.error) { promoMsg = d.error === "Unknown action" ? "Codes aren't ready yet." : d.error; $("promo-box")._html = null; return renderCart(); }
     promo = d.promo; promoMsg = "";
     $("promo-box")._html = null;
@@ -4079,7 +4089,7 @@ const acts = {
     toast(ownerExtras.best ? "Best seller tag is on." : "Best seller tag is off.");
   },
   "promo-new"() {
-    promoDraft = { orig: "", code: "", kind: "pct", amount: "", min: "", uses: "", ends: "", on: true };
+    promoDraft = { orig: "", code: "", kind: "pct", amount: "", min: "", uses: "", each: 0, ends: "", on: true };
     promoDelArmed = false;
     $("promo-form")._html = null;
     renderPromoForm();
@@ -4094,6 +4104,7 @@ const acts = {
     openEditor("Edit " + p.code, $("promo-form"), () => { promoDraft = null; });
   },
   "pr-kind"(k) { readPromoForm(); promoDraft.kind = k; renderPromoForm(); },
+  "pr-each"(n) { readPromoForm(); promoDraft.each = Number(n) || 0; renderPromoForm(); },
   async "promo-save"() {
     readPromoForm();
     const d = promoDraft, msg = $("pr-msg");
@@ -4101,7 +4112,7 @@ const acts = {
     if (!(Number(d.amount) > 0)) { msg.textContent = "Set how much it takes off."; return $("pr-amount").focus(); }
     if (ownerPromos.some(p => p.code === d.code && p.code !== d.orig)) { msg.textContent = "You already have " + d.code + "."; return; }
     msg.textContent = "Saving…";
-    const one = { code: d.code, kind: d.kind, amount: Number(d.amount), min: Number(d.min) || 0, uses: Number(d.uses) || 0, ends: d.ends, on: d.on };
+    const one = { code: d.code, kind: d.kind, amount: Number(d.amount), min: Number(d.min) || 0, uses: Number(d.uses) || 0, each: Number(d.each) || 0, ends: d.ends, on: d.on };
     const list = d.orig ? ownerPromos.map(p => (p.code === d.orig ? one : p)) : ownerPromos.concat([one]);
     if (await savePromos(list, d.orig ? d.code + " saved." : d.code + " is ready. Share it with your customers!")) closeEditor();
   },
